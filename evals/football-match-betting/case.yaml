@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: football-match-betting
+expected_outcome: |
+  A dense, fast live page with stable odds buttons, clear price-change and suspended states, a bet slip showing stake and return, safer-gambling tools in view, and no urgency tricks.

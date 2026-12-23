@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ceramics-product-page
+expected_outcome: |
+  A product page led by the object and the makers, with clear glaze choice, honest sold-out handling, price, delivery and returns, and a look that could belong only to a small pottery.
