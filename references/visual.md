@@ -63,7 +63,7 @@ Space says what belongs together. Most "it looks off" problems are here.
 - Body 16px or more for reading, 14 in dense tools, 12 for the smallest helper text. Form fields 16 on phones, or iOS zooms in.
 - Two weights do most work: 400 or 500 for text, 600 or 700 for emphasis. Weights next to each other look like a mistake; jump at least 200. Under 400 only at large sizes.
 - Two sizes that differ by less than about 1.2 need a second difference (weight, color) or should be the same. In display type each step is at least 1.5 times the last. For the one bold move, try twice the size that first seemed enough, then judge; timid contrast looks like an accident.
-- Line length 45 to 75 characters (`max-width: 65ch`), even inside a wider column.
+- Line length 45 to 75 characters, even inside a wider column. `ch` is the width of "0", wider than an average letter: in many sans fonts `65ch` holds about 85 real characters. Start near `54ch` and count a rendered line.
 - Line height falls as size grows and rises with line length: 1.5 to 1.65 for text, 1.3 for small headings, 1 to 1.15 for display.
 - Letter-spacing: leave it. Tighten display sizes by 0.01 to 0.03em. Widen capitals by about 0.05em, and use capitals only for labels of one to three words.
 - Mixed sizes on one line align on the baseline (`align-items: baseline`).
@@ -102,6 +102,7 @@ Space says what belongs together. Most "it looks off" problems are here.
 - Badges: dark text on a pale tint of the same hue, not white on a strong fill.
 - Never color alone: add a word, icon, shape or position.
 - Contrast: 4.5:1 for text, 3:1 for text from 24px (or 18.66px bold), and 3:1 for field borders, icons that carry meaning, chart marks, selected states and focus rings.
+- These are minimums, not targets. A page can pass everywhere and still look heavy, because full-strength ink is on everything. Give the darkest level to headings, names and actions, and the second level (about 7:1 to 10:1) to body text longer than a line or two. If lists and paragraphs are as dark as their headings, or many blocks in a row are large and bold, step the text down or make the headings smaller; do not lighten everything. Same in dark mode with the brightest level.
 - Meanings vary by place and trade: red is loss in Western markets and gain in Chinese ones; white can mean mourning. Check for the audience.
 
 ## 6. Depth and borders
