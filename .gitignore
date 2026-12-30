@@ -1,3 +1,17 @@
+# Books are copyrighted. They never go into this repository, private or not.
+*.[pP][dD][fF]
+*.[eE][pP][uU][bB]
+*.[mM][oO][bB][iI]
+*.[aA][zZ][wW]*
+*.[dD][jJ][vV][uU]
+/books/
+
+# Chapter-by-chapter notes on those books. Own words, but close to a replacement for the books, so they stay private.
+/notes/books/
+
+# Old copies of the skill kept beside the test builds. Git history covers versions from here on.
+/ui-design-workspace/skill-snapshot-*/
+
 design-shots/
-evals/results/
 .DS_Store
+*.local.md

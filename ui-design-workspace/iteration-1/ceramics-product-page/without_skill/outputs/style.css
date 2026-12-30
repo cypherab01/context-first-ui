@@ -1,0 +1,308 @@
+/* ---------- colours ----------
+   Everything outside the bowl is slate and ink, so the only
+   colour on the page is whichever glaze is picked. */
+
+:root {
+  --slate: #a5b6bb;
+  --paper: #f5f7f7;
+  --rule: #cdd6d8;
+  --ink: #15232a;
+  --ink-soft: #4a5b62;
+  --clay: #d3bfa3;
+}
+
+/* CHECK: match these to fired test tiles.
+   base = the glaze, pool = where it runs thick, shade = in shadow,
+   break = where it runs thin at the rim, mark = pen dots, speck = iron spots */
+[data-glaze="honey"],
+:root:has(input[value="honey"]:checked) .stage {
+  --base: #dc9a30; --pool: #b26c14; --shade: #b87318; --break: #edc77e; --mark: #5b3205; --speck: #7a4508;
+}
+[data-glaze="chalk"],
+:root:has(input[value="chalk"]:checked) .stage {
+  --base: #f2f0ea; --pool: #e2dfd6; --shade: #d3cfc4; --break: #c49a6c; --mark: #544a3d; --speck: #8c6d4c;
+}
+[data-glaze="moss"],
+:root:has(input[value="moss"]:checked) .stage {
+  --base: #2f6548; --pool: #153727; --shade: #1d4833; --break: #93995c; --mark: #071a11; --speck: #14301f;
+}
+
+/* ---------- base ---------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.25rem/1.45 Ysabeau, Optima, Candara, "Gill Sans", "Segoe UI", sans-serif;
+  font-variant-numeric: lining-nums;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, p, dl, dd, ul, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+.small { font-size: 1.0625rem; color: var(--ink-soft); }
+.status:empty { display: none; }
+.status { font-weight: 600; }
+
+/* ---------- header ---------- */
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1.25rem;
+  height: 4.25rem;
+}
+.name {
+  color: inherit;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+.basket-button {
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: .625rem 0;
+  cursor: pointer;
+}
+.basket-button:hover { text-decoration: underline; text-underline-offset: .25em; }
+#basket-count:not(:empty) {
+  display: inline-block;
+  min-width: 1.6em;
+  margin-left: .4em;
+  padding: 0 .4em;
+  border-radius: 1em;
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+/* ---------- the drawing ---------- */
+
+.stage {
+  position: relative;
+  background: var(--slate);
+  padding: 0 1.25rem 1.25rem;
+  overflow: hidden;
+}
+/* On small screens the view from above runs off the top edge. */
+.drawing {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 35.5rem;
+  aspect-ratio: 860 / 745;
+  min-height: 0;
+  margin-inline: auto;
+}
+.drawing svg { display: block; width: 100%; height: auto; flex: none; }
+
+.stage figcaption {
+  max-width: 35.5rem;
+  margin: 1rem auto 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.photo { display: block; position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.stage.has-photo { aspect-ratio: 1; padding: 0; }
+.stage.has-photo .drawing, .stage.has-photo figcaption { display: none; }
+
+.g-base { fill: var(--base); }
+.g-pool { fill: var(--pool); }
+.g-shade { fill: var(--shade); }
+.g-break { fill: var(--break); }
+.bare { fill: var(--clay); }
+.cut { fill: var(--ink); }
+
+.line { fill: none; stroke: var(--ink); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; }
+.line.fine { stroke-width: 1.8; }
+.throwing { fill: none; stroke: var(--mark); stroke-width: 1.6; stroke-linecap: round; opacity: .5; }
+.stipple { fill: none; stroke: var(--mark); stroke-width: 3.3; stroke-linecap: round; }
+.speck { fill: none; stroke: var(--speck); stroke-linecap: round; opacity: .75; }
+.shine { fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; opacity: .55; }
+
+.guide { fill: none; stroke: var(--ink); stroke-width: 1.4; stroke-dasharray: 9 8; opacity: .55; }
+.dim path { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.dim .arrow { fill: var(--ink); stroke: none; }
+.dim text { fill: var(--ink); font-size: 38px; font-weight: 600; }
+
+.g-base, .g-pool, .g-shade, .g-break { transition: fill .35s ease; }
+.stipple, .throwing, .speck { transition: stroke .35s ease; }
+
+.sprite { position: absolute; }
+
+/* ---------- buying ---------- */
+
+.panel { padding: 2rem 1.25rem 4rem; max-width: 38rem; margin-inline: auto; }
+
+h1 {
+  font-size: clamp(3rem, 1.6rem + 5vw, 5.25rem);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.price { margin-top: .75rem; font-size: 2rem; font-weight: 600; line-height: 1.2; }
+.intro { margin-top: 1rem; max-width: 32em; text-wrap: pretty; }
+
+.glazes { margin-top: 2rem; display: flex; gap: clamp(.5rem, 7vw - .9rem, 1.75rem); }
+.glazes legend { padding: 0; font-weight: 700; margin-bottom: .75rem; }
+
+.glaze { position: relative; width: 5.5rem; cursor: pointer; text-align: center; line-height: 1.2; }
+.glaze input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.swatch { display: block; width: 5.5rem; height: 5.5rem; padding: 6px; border-radius: 50%; }
+.glaze:hover .swatch { box-shadow: 0 0 0 1.5px var(--ink-soft); }
+.glaze:has(:checked) .swatch { box-shadow: 0 0 0 3px var(--ink); }
+.glaze:has(:focus-visible) .swatch { outline: 3px solid var(--ink); outline-offset: 6px; }
+.glaze-name { display: block; margin-top: .625rem; }
+.glaze:has(:checked) .glaze-name { font-weight: 700; }
+.glaze:has([data-sold-out])::after { content: "Sold out"; display: block; margin-top: .125rem; font-size: 1.0625rem; color: var(--ink-soft); }
+
+/* All three notes share one grid cell, so the button never moves. */
+.glaze-notes { display: grid; margin-top: 1.25rem; max-width: 30em; }
+.glaze-notes p { grid-area: 1 / 1; visibility: hidden; text-wrap: pretty; }
+:root:has(input[value="honey"]:checked) [data-for="honey"],
+:root:has(input[value="chalk"]:checked) [data-for="chalk"],
+:root:has(input[value="moss"]:checked) [data-for="moss"] { visibility: visible; }
+
+.buy, .notify { margin-top: 1.5rem; }
+.notify { display: none; }
+:root:has(.glaze [data-sold-out]:checked) .buy { display: none; }
+:root:has(.glaze [data-sold-out]:checked) .notify { display: block; }
+
+.buy { display: grid; grid-template-columns: auto 1fr; gap: .75rem 1rem; align-items: end; }
+.buy .small, .buy .status { grid-column: 1 / -1; }
+
+.quantity { font-size: 1.0625rem; font-weight: 600; }
+select, input[type="email"] {
+  display: block;
+  width: 100%;
+  height: 3.5rem;
+  margin-top: .375rem;
+  padding: 0 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+select {
+  appearance: none;
+  padding-right: 2.5rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2315232a' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right .9rem center / .8rem;
+}
+
+.button {
+  height: 3.5rem;
+  padding: 0 1.75rem;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.button:hover { background: #2c444f; }
+.button:active { background: #000; }
+
+.notify > label { display: block; margin-top: 1rem; font-size: 1.0625rem; font-weight: 600; }
+.notify-row { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-bottom: .75rem; }
+.notify-row input { flex: 1 1 13rem; width: auto; min-width: 0; }
+.notify-row .button { flex: 1 0 auto; }
+.notify .status { margin-top: .75rem; }
+
+/* ---------- details ---------- */
+
+.details { margin-top: 3.5rem; border-top: 1.5px solid var(--ink); }
+.details section { padding-top: 2rem; }
+.details p { margin-top: .5rem; max-width: 32em; text-wrap: pretty; }
+.details dl { margin: .5rem 0 .75rem; }
+.details dl div { display: grid; grid-template-columns: 6rem 1fr; padding: .375rem 0; border-bottom: 1px solid var(--rule); }
+.details dt { color: var(--ink-soft); }
+.details dd { font-weight: 600; }
+
+/* ---------- basket ---------- */
+
+.basket {
+  position: fixed;
+  inset: 4.25rem 1.25rem auto auto;
+  width: min(23rem, calc(100vw - 2.5rem));
+  margin: 0;
+  padding: 1.5rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+}
+#basket-empty { margin-top: .5rem; }
+#basket-lines { margin-top: .75rem; }
+#basket-lines li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 1rem;
+  padding: .75rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+#basket-lines button {
+  justify-self: start;
+  padding: .25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: 1.0625rem;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+#basket-lines button:hover { color: var(--ink); }
+.basket-total { display: flex; justify-content: space-between; padding: 1rem 0; }
+.basket .button { width: 100%; }
+.basket .status { margin-top: .75rem; }
+
+/* ---------- wider screens ---------- */
+
+@media (min-width: 60rem) {
+  .top { position: absolute; inset: 0 0 auto; z-index: 1; height: 5.5rem; padding: 0 2.5rem; pointer-events: none; }
+  .top > * { pointer-events: auto; }
+  .basket { inset: 5.25rem 2.5rem auto auto; }
+
+  main { display: grid; grid-template-columns: minmax(0, 56fr) minmax(0, 44fr); }
+
+  .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    min-height: 36rem;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    padding: 5.5rem 2.5rem 2rem;
+  }
+  .drawing { max-width: none; aspect-ratio: auto; height: 100%; justify-content: center; }
+  .drawing svg { width: 100%; height: 100%; }
+  .dim text { font-size: 28px; }
+  .stage figcaption { max-width: 36rem; margin: 1.25rem 0 0; }
+  .stage.has-photo { aspect-ratio: auto; }
+  .photo { top: 5.5rem; height: calc(100% - 5.5rem); } /* keeps the studio name off the photo */
+
+  h1 { font-size: min(5.4vw, 5.25rem); }
+  .panel { margin: 0; padding: min(7.5rem, 12vh) 2.5rem 5rem clamp(2.5rem, 5vw, 5.5rem); max-width: 44rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

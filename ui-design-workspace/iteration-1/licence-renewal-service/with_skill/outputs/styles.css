@@ -1,0 +1,295 @@
+/* Renew your driving licence. Decisions and reasons: DESIGN.md
+
+   Written for old phones on purpose: hex colours, no flex gap, no clamp(), no :has(),
+   no :focus-visible.
+   Part 1 is for every browser. Part 2, the look, sits inside @supports: a browser too
+   old for custom properties skips all of it and keeps its own visible radio buttons,
+   fields and margins. Never move a reset such as "appearance: none" into part 1. */
+
+:root {
+  --font: Verdana, "DejaVu Sans", "Noto Sans", Roboto, Arial, sans-serif;
+
+  --text: 1.25rem;       /* 20px: every word, hints and footer too */
+  --text-note: 1rem;     /* draft note only */
+  --heading: 1.5rem;
+  --title: 1.875rem;
+  --title-wide: 2.5rem;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  --ink: #12202b;        /* 16.5:1 on white */
+  --ink-soft: #3a4a57;   /* 9:1 */
+  --ground: #ffffff;
+  --rule: #7d8c98;
+  --card: #e4eff6;       /* the licence card, and what gets printed on it */
+  --look: #ffd02e;       /* "look here on your card", nothing else */
+  --action: #004f82;     /* the blue of "you must" road signs: links and the one button */
+  --action-press: #003a61;
+  --error: #a30f19;
+
+  --edge: 16px;          /* page margin on phones: fixed, so large text does not eat the width */
+
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --line: 3px;
+
+  --page: 68rem;
+  --column: 42rem;
+  --field: 32rem;
+  --drawing: 15rem;
+  --drawing-wide: 20rem;
+}
+
+/* Part 1: every browser -------------------------------------------------- */
+
+header, footer, main, figure { display: block; }
+body { font-size: 125%; }
+[hidden] { display: none !important; }
+.draft-note { display: none; }
+.answer { white-space: pre-line; }
+.drawing svg { max-width: 100%; }
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* Shown by the answer itself, so it works with scripts off */
+.new-address { display: none; }
+#moved-yes:checked ~ .new-address { display: block; }
+
+/* Part 2: the look ------------------------------------------------------- */
+
+@supports (color: var(--ink)) {
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { color-scheme: light; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: var(--text);
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+h1, h2, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+legend { width: 100%; padding: 0; }
+
+h1 {
+  max-width: var(--column);
+  font-size: var(--title);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+h2 { font-size: var(--heading); line-height: 1.3; }
+h1, h2 { text-wrap: balance; }
+
+p, ul, dl { max-width: var(--column); }
+ul { padding-left: var(--space-5); }
+li + li { margin-top: var(--space-3); }
+p + p { margin-top: var(--space-4); }
+
+a { color: var(--action); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a:hover { color: var(--action-press); text-decoration-thickness: 4px; }
+
+a:focus, summary:focus, textarea:focus, .button:focus, .problem:focus, .radio:focus + .choice {
+  outline: 4px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.act { margin-top: var(--space-6); }
+p + .act { margin-top: var(--space-6); }
+
+.skip { position: absolute; left: -999em; padding: var(--space-3) var(--space-4); background: var(--ground); }
+.skip:focus { left: var(--space-2); top: var(--space-2); z-index: 2; }
+
+/* Frame ------------------------------------------------------------------ */
+
+.wrap { max-width: var(--page); margin: 0 auto; padding-left: var(--edge); padding-right: var(--edge); }
+
+.site-header { border-bottom: var(--line) solid var(--ink); }
+.site-header .wrap { padding-top: var(--space-3); padding-bottom: var(--space-3); }
+.body-name { font-weight: 700; }
+.service-name { display: inline-block; padding: var(--space-2) 0; }
+
+main { padding-top: var(--space-5); padding-bottom: var(--space-7); }
+.section { margin-top: var(--space-6); }
+.section > h2 { margin-bottom: var(--space-4); }
+.lead { margin-top: var(--space-4); }
+
+.back { display: inline-block; padding: var(--space-2) 0; margin-bottom: var(--space-4); }
+
+.site-footer { background: var(--card); border-top: var(--line) solid var(--ink); }
+.site-footer .wrap { padding-top: var(--space-6); padding-bottom: var(--space-6); }
+.site-footer h2 { margin-bottom: var(--space-3); }
+.site-footer .real { margin-top: var(--space-6); }
+.footer-links { padding: 0; margin-top: var(--space-5); list-style: none; }
+.footer-links a { display: inline-block; padding: var(--space-2) 0; }
+.footer-links li + li { margin-top: var(--space-2); }
+.phone { padding: var(--space-3) 0; font-weight: 700; } /* inline: the padding widens the tap area, not the line */
+
+/* Rows: a fact or an answer ---------------------------------------------- */
+
+.rows { border-top: 1px solid var(--rule); }
+.facts { margin-top: var(--space-6); }
+.row { padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); }
+.row dt { font-weight: 700; }
+.change a { display: inline-block; padding: var(--space-3) var(--space-4) var(--space-3) 0; }
+.row .change { margin-bottom: calc(var(--space-3) * -1); }
+
+/* The licence card ------------------------------------------------------- */
+
+.drawing { max-width: var(--drawing); margin-top: var(--space-5); }
+.drawing svg { display: block; width: 100%; height: auto; }
+.drawing figcaption { margin-top: var(--space-3); }
+.d-card { fill: var(--card); stroke: var(--ink); }
+.d-photo { fill: var(--ground); stroke: var(--ink); }
+.d-person, .d-line { fill: var(--rule); }
+.d-look { fill: var(--look); stroke: var(--ink); }
+.d-word { fill: var(--ink); font-family: var(--font); font-weight: 700; }
+
+.printed {
+  max-width: var(--column);
+  padding: var(--space-5) var(--space-4) var(--space-3);
+  background: var(--card);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-card);
+}
+.printed h2 { margin-bottom: var(--space-4); }
+.printed .row:last-child { border-bottom: 0; }
+
+/* Controls --------------------------------------------------------------- */
+
+.button {
+  display: block;
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  background: var(--action);
+  color: var(--ground);
+  border: var(--line) solid var(--action);
+  border-radius: var(--radius-control);
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.button:hover, .button:active { background: var(--action-press); border-color: var(--action-press); color: var(--ground); }
+
+.radio {
+  position: relative;
+  z-index: 1;
+  float: left;
+  width: 2rem;
+  height: 2rem;
+  margin: calc(var(--space-4) + 2px) 0 0 var(--space-4); /* centred on the first line of its label */
+  background: var(--ground);
+  border: var(--line) solid var(--ink);
+  border-radius: 50%;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.radio:checked { border: 0.625rem solid var(--action); }
+.radio:focus { outline: 0; } /* design-ok: the whole row takes the outline, see the focus rule above */
+
+.choice {
+  display: block;
+  max-width: var(--field);
+  margin-bottom: var(--space-3);
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+.choice:hover { background: var(--card); }
+.radio:checked + .choice { border-color: var(--action); box-shadow: inset 0 0 0 3px var(--action); font-weight: 700; }
+
+.question .lead { margin-bottom: var(--space-5); }
+.question .drawing { margin-top: 0; margin-bottom: var(--space-5); }
+
+.new-address { margin-top: var(--space-6); }
+.new-address label { display: block; font-weight: 700; }
+.new-address textarea {
+  display: block;
+  width: 100%;
+  max-width: var(--field);
+  margin-top: var(--space-3);
+  padding: var(--space-3);
+  background: var(--ground);
+  color: var(--ink);
+  border: var(--line) solid var(--ink);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+
+form .button { margin-top: var(--space-6); }
+.aside { max-width: var(--column); margin-top: var(--space-6); }
+.aside summary { display: list-item; padding: var(--space-2) 0; color: var(--action); text-decoration: underline; cursor: pointer; }
+.aside p { margin-top: var(--space-2); }
+
+/* Something is wrong: the only red --------------------------------------- */
+
+.problem { max-width: var(--column); margin-bottom: var(--space-6); padding: var(--space-4); border: 4px solid var(--error); border-radius: var(--radius-control); }
+.problem p { margin-top: var(--space-2); }
+.problem a { display: inline-block; padding: var(--space-2) 0; color: var(--error); font-weight: 700; }
+.wrong { margin-top: var(--space-4); margin-bottom: var(--space-3); color: var(--error); font-weight: 700; }
+.has-error > .choice, .new-address.has-error textarea { border-color: var(--error); }
+
+.resume { max-width: var(--column); margin-top: var(--space-5); padding: var(--space-4); border: var(--line) solid var(--ink); border-radius: var(--radius-control); }
+.resume a { display: inline-block; padding: var(--space-2) 0; font-weight: 700; }
+
+/* Wider ------------------------------------------------------------------ */
+
+@media (min-width: 40em) {
+  .wrap { padding-left: var(--space-6); padding-right: var(--space-6); }
+  main { padding-top: var(--space-6); padding-bottom: var(--space-8); }
+  h1 { font-size: var(--title-wide); line-height: 1.1; }
+  .section { margin-top: var(--space-7); }
+  .button { display: inline-block; width: auto; min-width: 16rem; }
+  .row { display: -webkit-flex; display: flex; padding: var(--space-4) 0; }
+  .row dt { -webkit-flex: 0 0 13rem; flex: 0 0 13rem; padding-right: var(--space-5); }
+  .row dd { -webkit-flex: 1 1 auto; flex: 1 1 auto; }
+  .row .change { -webkit-flex: 0 0 auto; flex: 0 0 auto; margin-top: calc(var(--space-3) * -1); }
+  .change a { padding-left: var(--space-5); padding-right: 0; }
+  .printed { padding: var(--space-6) var(--space-6) var(--space-4); }
+  .drawing { max-width: var(--drawing-wide); }
+}
+
+@media (min-width: 68em) {
+  .with-card { position: relative; }
+  .with-card .drawing { position: absolute; top: 0; right: 0; margin: 0; }
+}
+
+/* The panel hangs out by its own padding, so its text lines up with the rows below it */
+@media (min-width: 76em) {
+  .printed { max-width: calc(var(--column) + 2 * (var(--space-6) + var(--line))); margin-left: calc(-1 * (var(--space-6) + var(--line))); }
+}
+
+@media print {
+  .site-footer, .back, .change, .button, .draft-note { display: none; }
+}
+
+} /* @supports */

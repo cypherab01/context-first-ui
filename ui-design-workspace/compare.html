@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>With and without the skill</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#1c2024;--quiet:#5a6169;--line:#c9ced4;--ground:#eef0f2;--paper:#fff;--act:#1c2024}
+*{box-sizing:border-box}body{margin:0;font:1rem/1.5 system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center}
+h1{font-size:1rem;margin:0}fieldset{border:0;margin:0;padding:0;display:flex;gap:4px;flex-wrap:wrap}legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+label{cursor:pointer}label span{display:block;padding:8px 12px;border:1px solid var(--line);border-radius:4px;background:var(--paper)}input{position:absolute;opacity:0}
+input:checked+span{background:var(--act);color:#fff;border-color:var(--act);font-weight:600}input:focus-visible+span{outline:3px solid #2f6fdb;outline-offset:2px}
+main{display:flex;gap:24px;padding:20px;align-items:flex-start;justify-content:center}section{min-width:0}
+h2{font-size:1rem;margin:0 0 8px;display:flex;justify-content:space-between;gap:16px}h2 a{font-weight:400;color:inherit}
+.f{background:var(--paper);border:1px solid var(--line);overflow:hidden}iframe{border:0;display:block;transform-origin:0 0}
+nav{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 8px;min-height:1.5rem}nav a{color:inherit}
+</style></head><body>
+<header><h1>Same brief, same model</h1>
+<fieldset id="c"><legend>Page</legend></fieldset><fieldset id="s"><legend>Screen</legend></fieldset><fieldset id="r"><legend>Skill version</legend></fieldset></header>
+<main id="m"></main>
+<script>
+const cases={ 'Flight results':['flight-results',{a:['index'],b:['index']}], 'Ceramics':['ceramics-product-page',{a:['index'],b:['index']}], 'Licence renewal':['licence-renewal-service',{a:['index','address','check-your-answers'],b:['index','address-changed','check-answers'],b1:['index','address','check-answers']}], 'Betting':['football-match-betting',{a:['index'],b:['index']}] };
+const st={c:'Flight results',s:'Phone',r:'3',p:0};
+const opts=(id,list,key)=>{document.getElementById(id).insertAdjacentHTML('beforeend',list.map(([v,t])=>`<label><input type="radio" name="${id}" value="${v}" ${st[key]===v?'checked':''}><span>${t}</span></label>`).join(''));document.getElementById(id).onchange=e=>{st[key]=e.target.value;if(key==='c')st.p=0;draw()}};
+opts('c',Object.keys(cases).map(k=>[k,k]),'c');opts('s',[['Phone','Phone'],['Wide','Wide']],'s');opts('r',[['3','Final'],['2','Second try'],['1','First try']],'r');
+function draw(){const [dir,p]=cases[st.c],phone=st.s==='Phone',w=phone?375:1440,h=phone?780:900,room=(innerWidth-88)/2,k=phone?Math.min(1,room/w):Math.min(1,room/w);
+const pb=st.r==='1'&&p.b1||p.b;const col=(t,base,pages)=>{const u=`${base}/${pages[Math.min(st.p,pages.length-1)]}.html`;return `<section><h2>${t}<a href="${u}" target="_blank">Open alone</a></h2><nav>${pages.length>1?pages.map((x,i)=>`<a href="#" data-p="${i}" ${i==st.p?'aria-current="page" style="font-weight:700"':''}>${['Start','Question','Check'][i]}</a>`).join(''):''}</nav><div class="f" style="width:${w*k}px;height:${h*k}px"><iframe title="${t}" src="${u}" width="${w}" height="${h}" style="transform:scale(${k})"></iframe></div></section>`};
+m.innerHTML=col('Without the skill',`iteration-1/${dir}/without_skill/outputs`,p.a)+col('With the skill',`iteration-${st.r==='3'&&!['flight-results','ceramics-product-page'].includes(dir)?'2':st.r}/${dir}/with_skill/outputs`,pb);
+m.querySelectorAll('[data-p]').forEach(a=>a.onclick=e=>{e.preventDefault();st.p=+a.dataset.p;draw()})}
+const m=document.getElementById('m');draw();addEventListener('resize',draw);
+</script></body></html>

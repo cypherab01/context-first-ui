@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu to Doha, Sunday 14 March: flights on Udaan</title>
+<meta name="description" content="Flights from Kathmandu to Doha on Sunday 14 March, with bags, waiting time and the full price for each.">
+<meta name="theme-color" content="#f6b42c">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="text.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#results" data-t="skip">Skip to flights</a>
+
+<div class="band">
+  <header class="wrap top">
+    <p class="mark">Udaan <span lang="ne">उडान</span></p>
+    <button type="button" class="lang" id="lang" lang="ne">नेपाली</button>
+  </header>
+
+  <section class="wrap trip" aria-labelledby="route">
+    <div class="trip-text">
+      <h1 id="route">Kathmandu to Doha</h1>
+      <p id="tripline">One way, Sunday 14 March 2027, 1 adult</p>
+    </div>
+    <button type="button" class="quiet" id="edit" aria-expanded="false" aria-controls="search" data-t="edit">Edit search</button>
+
+    <form id="search" class="search" method="get" hidden>
+      <div class="field">
+        <label for="from" data-t="from">From</label>
+        <select id="from" name="from"></select>
+      </div>
+      <div class="field">
+        <label for="to" data-t="to">To</label>
+        <select id="to" name="to"></select>
+      </div>
+      <div class="field">
+        <label for="date" data-t="date">Date of flight</label>
+        <input id="date" name="date" type="date" required aria-describedby="date-ne">
+        <p class="hint" id="date-ne" aria-live="polite"></p>
+      </div>
+      <div class="field field-short">
+        <label for="adults" data-t="adultsLabel">Adults, 12 or older</label>
+        <select id="adults" name="adults"></select>
+      </div>
+      <input type="hidden" name="lang" id="search-lang" value="en">
+      <button class="go" data-t="show">Show flights</button>
+    </form>
+  </section>
+
+  <nav class="wrap" id="days-nav" aria-label="Cheapest ticket on nearby days">
+    <ol class="days" id="days"></ol>
+  </nav>
+</div>
+
+<div class="notice" id="offline" role="status" hidden></div>
+
+<div class="wrap page">
+  <main id="results" tabindex="-1">
+    <noscript><p class="notice">This page needs JavaScript to show flights. Please turn it on, or call us.</p></noscript>
+    <nav class="ways" id="ways" aria-label="Direct or one change" hidden></nav>
+    <form class="tools" id="tools" aria-label="Sort and filter" hidden>
+      <div>
+        <label class="vh" for="sort" data-t="sort">Sort</label>
+        <select id="sort" name="sort">
+          <option value="price" data-t="sortPrice">Cheapest first</option>
+          <option value="early" data-t="sortEarly">Earliest first</option>
+          <option value="short" data-t="sortShort">Shortest first</option>
+        </select>
+      </div>
+      <label class="chip"><input type="checkbox" id="bag30"><span id="bag30-text">30 kg bag</span></label>
+      <label class="chip"><input type="checkbox" id="day"><span id="day-text">Daytime</span></label>
+    </form>
+    <p class="vh" id="count" role="status"></p>
+    <div id="list"></div>
+  </main>
+
+  <aside class="side" id="side"></aside>
+</div>
+
+<footer class="foot">
+  <div class="wrap" id="foot"></div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheet-title"></dialog>
+</body>
+</html>

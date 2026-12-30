@@ -1,0 +1,65 @@
+@font-face {
+  font-family: "Touchline Sans";
+  src: url("fonts/touchline-sans.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  /* Type */
+  --font: "Touchline Sans", "Ubuntu Sans", "Trebuchet MS", sans-serif;
+  --narrow: 75%;
+  --t-12: 0.75rem;
+  --t-14: 0.875rem;
+  --t-16: 1rem;
+  --t-20: 1.25rem;
+  --t-24: 1.5rem;
+  --t-48: 3rem;
+  --w-text: 450;
+  --w-strong: 700;
+  --w-display: 800;
+
+  /* Color. One rule each:
+     paper = the page, white = you can take this price, pen = yours, card = stop and read. */
+  --paper: #f5cdc6;
+  --paper-2: #ebbab2;
+  --paper-3: #d49c94;
+  --ink: #29171a;
+  --ink-2: #5a3b3c;
+  --edge: #87625f;
+  --white: #ffffff;
+  --pen: #113fbb;
+  --pen-dark: #082c91;
+  --card: #fddd54;
+  --alert: #a91518;
+  --veil: rgb(41 23 26 / 0.45);
+
+  /* Space */
+  --s-2: 0.125rem;
+  --s-4: 0.25rem;
+  --s-8: 0.5rem;
+  --s-12: 0.75rem;
+  --s-16: 1rem;
+  --s-24: 1.5rem;
+  --s-32: 2rem;
+  --s-48: 3rem;
+  --gutter: 16px;
+
+  /* Shape and size */
+  --r: 4px;
+  --price-w: min(5.75rem, 28vw);
+  --hit: 3rem;
+  --bar-h: 5rem;
+  --format-w: 7.5rem;
+  --line: 4px;
+  --lift: 0 -8px 24px rgb(41 23 26 / 0.22);
+
+  --page: 85rem;
+  --rail: 20rem;
+
+  --quick: 160ms;
+  --slow: 260ms;
+}

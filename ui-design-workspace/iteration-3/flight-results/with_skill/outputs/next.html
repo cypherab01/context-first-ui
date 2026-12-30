@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not built yet | Udaan</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top plain-top"><div class="wrap"><div class="brand-row"><p class="brand"><span lang="ne">उडान</span> Udaan</p></div></div></header>
+<main class="wrap page-next"><div class="empty">
+  <h1 id="h">This step is not built yet</h1>
+  <p id="p">Only the flight results page exists so far. Nothing was booked and nothing was paid.</p>
+  <div class="acts"><a class="go" id="back" href="index.html">Back to the flights</a></div>
+</div></main>
+<script>
+  if (new URLSearchParams(location.search).get('lang') === 'ne') {
+    document.documentElement.lang = 'ne'; document.title = 'यो पाना बनेको छैन | Udaan';
+    document.getElementById('h').textContent = 'यो पाना अझै बनेको छैन';
+    document.getElementById('p').textContent = 'अहिलेसम्म उडान देखाउने पाना मात्र बनेको छ। केही बुक भएको छैन, पैसा पनि तिरेको छैन।';
+    document.getElementById('back').textContent = 'उडानहरूमा फर्कनुहोस्';
+  }
+  try { document.getElementById('back').href = 'index.html' + (localStorage.getItem('udaan-last') || ''); } catch { /* the plain link still works */ }
+</script>
+</body>
+</html>

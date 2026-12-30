@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<title>Leeds v Everton, live betting | Touchline</title>
+<meta name="description" content="Live prices for Leeds v Everton. Each selection says what it needs from the present score.">
+<meta name="theme-color" content="#ebbab2">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="touchline.css">
+<script src="feed.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#markets">Skip to prices</a>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="not-built.html">Touchline</a>
+    <span class="age">18+</span>
+    <p class="balance" id="balance"></p>
+    <p class="session" id="session"></p>
+    <button class="limits-link" type="button" id="openPlay">Limits and breaks</button>
+  </div>
+</header>
+
+<div class="strip" id="strip" aria-hidden="true"></div>
+
+<main class="page">
+  <section class="match" aria-labelledby="matchTitle">
+    <h1 class="sr" id="matchTitle">Leeds v Everton, live</h1>
+    <dl class="score" id="score">
+      <div><dt>Leeds</dt><dd>1</dd></div>
+      <div><dt>Everton</dt><dd>0</dd></div>
+    </dl>
+    <div class="touchline" id="line"></div>
+    <div class="state" id="state"></div>
+    <p class="sr" role="status" id="say"></p>
+
+    <section class="mine" id="mine" aria-labelledby="mineTitle" hidden>
+      <h2 id="mineTitle">Your bets on this match</h2>
+      <ul id="mineList"></ul>
+    </section>
+    <div class="facts" id="factsWide"></div>
+  </section>
+
+  <section class="markets" id="markets" aria-labelledby="marketsTitle" tabindex="-1">
+    <div class="markets-top">
+      <h2 id="marketsTitle">Main markets</h2>
+      <fieldset class="format">
+        <legend class="sr">Show prices as</legend>
+        <label><input type="radio" name="format" value="frac"><span><span class="sr">Fractions, like </span>6/4</span></label>
+        <label><input type="radio" name="format" value="dec"><span><span class="sr">Decimals, like </span>2.50</span></label>
+      </fieldset>
+    </div>
+    <noscript><p>Live prices need JavaScript. No bets can be placed without it.</p></noscript>
+    <div class="market-grid" id="grid"></div>
+    <div class="facts" id="factsPhone"></div>
+  </section>
+
+  <aside class="rail" id="rail" aria-label="Bet slip"></aside>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <p><strong>18+ only.</strong> Touchline is licensed and regulated in Great Britain by the Gambling Commission. Account number: to be added before launch. <a href="https://www.gamblingcommission.gov.uk/public-register">Check the public register</a></p>
+    <p>Worried about your gambling, or someone else’s? The National Gambling Helpline is free and open 24 hours: <a href="tel:08088020133">0808 8020 133</a>. Block yourself from every licensed gambling site at <a href="https://www.gamstop.co.uk">GAMSTOP</a>.</p>
+    <p class="foot-links"><a href="not-built.html">All live football</a> <a href="not-built.html">Football betting rules</a></p>
+  </div>
+</footer>
+
+<section class="demo" id="demo" aria-labelledby="demoTitle">
+  <h2 id="demoTitle">Prototype controls</h2>
+  <p><span>Not part of the product. The feed is fake: prices drift on their own and Everton equalise after about 80 seconds.</span></p>
+  <div class="demo-row">
+    <button type="button" data-demo="move">Move prices</button>
+    <button type="button" data-demo="goal">Everton goal</button>
+    <button type="button" data-demo="disallow">Goal ruled out</button>
+    <button type="button" data-demo="cut">Cut connection</button>
+    <button type="button" data-demo="reject">Refuse next bet</button>
+    <button type="button" data-demo="logout">Session expires</button>
+    <button type="button" data-demo="check">Time check</button>
+    <button type="button" data-demo="end">Full time</button>
+  </div>
+</section>
+
+<div class="bar" id="bar" hidden></div>
+
+<dialog class="sheet" id="sheet" aria-labelledby="slipTitle"></dialog>
+<dialog class="panel" id="play" aria-labelledby="playTitle"></dialog>
+<dialog class="panel panel-small" id="time" aria-labelledby="timeTitle"></dialog>
+
+<div id="slipHome" hidden>
+  <div class="slip" id="slip"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,267 @@
+/* Renew your driving licence. Decisions and reasons: DESIGN.md
+
+   Two layers. "Plain" is for every browser. Everything inside @supports needs custom
+   properties; a phone too old for them (before about 2016) keeps the plain page, which
+   is readable and works. Colors are hex for the same reason. */
+
+:root {
+  color-scheme: light;
+
+  --ground: #ffffff;
+  --ink: #1b1a21;
+  --ink-2: #4b4955;
+  --rule: #c9c6d0;
+
+  --action: #0b4c69;
+  --action-dark: #07354a;
+  --on-action: #ffffff;
+  --chosen: #e6f0f4;
+
+  /* The licence card. Set these to the color of the department's real card. */
+  --card: #f6e6ee;
+  --card-band: #e7bfd1;
+  --card-edge: #96506f;
+  --card-ink: #57233c;
+
+  --error: #b0171f;
+  --focus-gap: #ffd84d;
+
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  --text-s: 1rem;
+  --text-m: 1.125rem;
+  --text-l: 1.5rem;
+  --text-xl: 1.875rem;
+
+  /* px, not rem: when someone doubles the text, the words get the room, not the gaps */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s6: 24px;
+  --s8: 32px;
+  --s12: 48px;
+
+  --column: 42rem;
+  --card-width: 25rem;
+  --target: 3rem;
+  --radio: 1.75rem;
+  --radius: 0.25rem;
+  --radius-card: 16px;
+}
+
+@media (min-width: 40em) {
+  :root { --text-m: 1.25rem; --text-xl: 2.5rem; }
+}
+
+@media (prefers-contrast: more) {
+  :root { --ink: #000000; --ink-2: #000000; --card: #ffffff; --card-ink: #000000; --rule: #000000; }
+}
+
+/* Plain: every browser */
+
+/* design-ok: this layer is for browsers that cannot read tokens */
+body { margin: 16px; font-family: sans-serif; font-size: 18px; line-height: 1.5; }
+h1, h2 { line-height: 1.2; }
+.button { font-weight: bold; font-size: 100%; }
+.says { white-space: pre-line; }
+.value { white-space: pre-line; font-weight: bold; }
+.extra { display: block; font-weight: normal; }
+/* design-ok: same reason */
+.choice { margin: 16px 0; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.reveal, .error:empty, .summary[hidden] { display: none; }
+.choice input:checked ~ .reveal { display: block; }
+
+/* Full design */
+
+@supports (--custom: properties) {
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: var(--text-m);
+    line-height: 1.5;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+  }
+
+  h1, h2, p, ul, dl, dd, figure, fieldset { margin: 0; padding: 0; }
+
+  h1 { font-size: var(--text-xl); line-height: 1.15; font-weight: 700; text-wrap: balance; }
+  h2 { font-size: var(--text-l); line-height: 1.3; font-weight: 700; }
+
+  a { color: var(--action); text-decoration: underline; text-underline-offset: 0.15em; }
+  a[href^="tel"] { white-space: nowrap; }
+  a:hover { color: var(--action-dark); text-decoration-thickness: 0.15em; }
+
+  :focus {
+    outline: 4px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--focus-gap);
+  }
+
+  .wrap { max-width: var(--column); margin-left: auto; margin-right: auto; padding-left: var(--s4); padding-right: var(--s4); }
+
+  .skip { position: absolute; left: -999em; }
+  .skip:focus { position: static; display: inline-block; margin: var(--s4); }
+
+  .top { border-bottom: 2px solid var(--ink); }
+  .top .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+  .dept { font-weight: 700; margin-right: var(--s4); }
+  .dept, .get-help a, .lead > a { display: inline-block; padding-top: var(--s3); padding-bottom: var(--s3); }
+
+  main { padding-top: var(--s6); padding-bottom: var(--s12); }
+  main > section, main > .group { margin-top: var(--s8); }
+  section h2, .bottom h2 { margin-bottom: var(--s3); }
+
+  .lead { margin-top: var(--s4); }
+
+  .bottom { border-top: 1px solid var(--rule); padding-top: var(--s6); padding-bottom: var(--s12); }
+  .bottom p + p { margin-top: var(--s3); }
+  .bottom .note { font-size: var(--text-s); color: var(--ink-2); margin-top: var(--s6); }
+
+  .list { padding-left: 1.2em; }
+  .list li { margin-top: var(--s2); }
+  .list + p, p + .list { margin-top: var(--s4); }
+
+  /* Button: one per page */
+
+  .button {
+    display: block;
+    width: 100%;
+    min-height: var(--target);
+    padding: var(--s3) var(--s6);
+    border: 2px solid var(--action);
+    border-radius: var(--radius);
+    background: var(--action);
+    color: var(--on-action);
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button:hover { background: var(--action-dark); border-color: var(--action-dark); color: var(--on-action); }
+  .button:active { background: var(--ink); border-color: var(--ink); }
+
+  @media (min-width: 40em) {
+    .button { display: inline-block; width: auto; padding-left: var(--s8); padding-right: var(--s8); }
+  }
+
+  .where { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; margin-bottom: var(--s2); }
+  .where p { color: var(--ink-2); }
+  .back { padding-top: var(--s2); padding-bottom: var(--s2); margin-right: var(--s4); }
+
+  /* Label and value rows: start page facts, check page answers */
+
+  .rows > div { padding-top: var(--s4); padding-bottom: var(--s4); border-top: 1px solid var(--rule); }
+  .rows dt { color: var(--ink-2); }
+  .rows .value { font-weight: 700; white-space: pre-line; word-wrap: break-word; overflow-wrap: anywhere; }
+  .rows .extra { display: block; margin-top: var(--s1); font-weight: 400; white-space: normal; }
+  .rows .change a { display: inline-block; padding-top: var(--s2); padding-bottom: var(--s2); }
+
+  @supports (display: grid) {
+    .rows > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s4); align-items: baseline; }
+    .rows .value { grid-column: 1 / -1; grid-row: 2; }
+    .rows .change { grid-column: 2; grid-row: 1; }
+    .rows .change a { margin-top: calc(var(--s2) * -1); margin-bottom: calc(var(--s2) * -1); }
+
+    @media (min-width: 40em) {
+      .rows > div { grid-template-columns: 12rem minmax(0, 1fr) auto; }
+      .rows .value { grid-column: 2; grid-row: 1; }
+      .rows .change { grid-column: 3; }
+      /* minus the card's own padding and border, so both groups share one line for the values */
+      .licence .rows > div { grid-template-columns: calc(12rem - var(--s4) - 2px) minmax(0, 1fr) auto; }
+    }
+  }
+
+  /* The licence card, near the proportions of a real one. Rose means one thing: this is what your licence says. */
+
+  .licence { border: 2px solid var(--card-edge); border-radius: var(--radius-card); background: var(--card); overflow: hidden; }
+  div.licence, figure.licence { max-width: var(--card-width); }
+  .licence-title { margin: 0; padding: var(--s3) var(--s4); background: var(--card-band); color: var(--card-ink); font-size: var(--text-m); line-height: 1.3; font-weight: 700; }
+  .licence-body { padding: var(--s4); }
+  .licence dt, .licence .label { color: var(--card-ink); }
+  .licence .rows { padding-left: var(--s4); padding-right: var(--s4); }
+  .licence .rows > div { border-top-color: var(--card-band); }
+  .licence .rows > div:first-child { border-top: 0; }
+
+  .licence-photo { display: block; width: 72px; height: 92px; margin-bottom: var(--s3); color: var(--card-edge); }
+  .licence .says { font-size: var(--text-l); line-height: 1.3; font-weight: 700; white-space: pre-line; }
+  .licence .name + .says, .licence .says + .label { margin-top: var(--s3); }
+  .list + .licence { margin-top: var(--s4); }
+
+  @supports (display: grid) {
+    /* with large text the words drop below the photo instead of being squeezed */
+    .licence-body { display: flex; flex-wrap: wrap; }
+    .licence-photo { flex: none; margin-right: var(--s4); }
+    .licence-words { flex: 1 1 10rem; min-width: 0; }
+  }
+
+  /* Question */
+
+  fieldset { border: 0; min-width: 0; }
+  legend { padding: 0; }
+  .why { margin-top: var(--s3); }
+  fieldset .licence { margin-top: var(--s6); }
+
+  .choices { margin-top: var(--s6); }
+  .choice { position: relative; margin: var(--s3) 0 0; }
+  .choice input { position: absolute; top: var(--s4); left: var(--s4); width: var(--radio); height: var(--radio); margin: 0; accent-color: var(--action); cursor: pointer; }
+
+  @supports (appearance: none) or (-webkit-appearance: none) {
+    .choice input { -webkit-appearance: none; appearance: none; border: 3px solid var(--ink); border-radius: 50%; background: var(--ground); }
+    .choice input:checked { border-color: var(--action); }
+    /* the dot is a border, so it survives high-contrast mode */
+    .choice input:checked::before { content: ""; position: absolute; top: 50%; left: 50%; border: 0.4375rem solid var(--action); border-radius: 50%; -webkit-transform: translate(-50%, -50%); transform: translate(-50%, -50%); }
+  }
+
+  .choice > label { display: block; min-height: var(--target); padding: var(--s4) var(--s4) var(--s4) calc(var(--s4) + var(--radio) + var(--s4)); border: 2px solid var(--ink-2); border-radius: var(--radius); cursor: pointer; }
+  .choice > label b { display: block; }
+  .choice > label:hover { border-color: var(--action); }
+  .choice input:checked + label { border-color: var(--action); background: var(--chosen); box-shadow: inset 0 0 0 2px var(--action); }
+  .choice input:focus { outline: none; box-shadow: none; }
+  .choice input:focus + label { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--focus-gap); }
+  .choice input:checked:focus + label { box-shadow: inset 0 0 0 2px var(--action), 0 0 0 3px var(--focus-gap); }
+
+  .reveal { padding-top: var(--s6); padding-bottom: var(--s3); }
+
+  .field label { font-weight: 700; }
+  .hint { color: var(--ink-2); }
+  .field textarea { display: block; width: 100%; margin-top: var(--s2); padding: var(--s3); border: 2px solid var(--ink); border-radius: var(--radius); background: var(--ground); color: var(--ink); font: inherit; resize: vertical; }
+
+  form .button { margin-top: var(--s8); }
+
+  details { margin-top: var(--s8); }
+  summary { color: var(--action); text-decoration: underline; cursor: pointer; padding-top: var(--s2); padding-bottom: var(--s2); }
+  details p { margin-top: var(--s2); }
+
+  /* Errors: red is used here and nowhere else */
+
+  .summary { margin-bottom: var(--s6); padding: var(--s4); border: 4px solid var(--error); }
+  .summary h2 { margin-bottom: var(--s2); }
+  .summary a, .error { color: var(--error); font-weight: 700; }
+  .error { margin-top: var(--s4); }
+  .field .error { margin-top: var(--s2); }
+  .field.wrong textarea { border-color: var(--error); border-width: 4px; }
+  .choices.wrong .choice > input:not(:checked) + label { border-color: var(--error); }
+
+  /* Money */
+
+  .total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; padding-top: var(--s4); padding-bottom: var(--s4); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+  .total b { font-size: var(--text-l); font-variant-numeric: tabular-nums; }
+  .act p + .button { margin-top: var(--s4); }
+  .act .button + p { margin-top: var(--s4); }
+
+  @media print {
+    .skip, .back, .change, .button, .get-help, .act { display: none; }
+    main { padding-bottom: var(--s8); }
+    .licence, .rows > div { break-inside: avoid; }
+  }
+}

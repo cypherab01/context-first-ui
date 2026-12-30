@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakfast bowl, £38 | Mudlark &amp; Daughter</title>
+<meta name="description" content="A hand-thrown breakfast bowl in three glazes, £38. Made by the two of us and fired in small batches.">
+<meta name="theme-color" content="#f4db85">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#glazes">Skip to the glazes</a>
+
+<header class="top">
+  <p class="maker">Mudlark &amp; Daughter</p>
+  <a href="mailto:hello@mudlarkanddaughter.example">Email us</a><!-- CHECK: email address, here and everywhere below -->
+</header>
+
+<main>
+
+<!-- 1. Choose and order -->
+<section class="choose" aria-labelledby="title">
+  <div class="title">
+    <h1 id="title">Breakfast bowl</h1>
+    <p class="price">£38</p>
+    <p class="intro">Thrown by hand and fired in small batches by the two of us.</p>
+  </div>
+
+  <!--
+    One label per glaze. When a glaze sells out: add data-out to its input, class "is-out" to its
+    label, and change the words under its name. Reverse that when it is back.
+    When photographs exist: replace img/shelf-*.webp (bowl on clear ground, 1124 x 760),
+    and drop img/shelf-ink.webp, the uncoloured drawing that stands in for a sold-out glaze.
+  -->
+  <fieldset class="shelf" id="glazes">
+    <legend class="vh">Choose a glaze</legend>
+
+    <label class="bowl">
+      <span class="pic"><img src="img/shelf-white.webp" width="1124" height="760" alt="Drawing of the bowl in speckled white, with a toasted brown rim." fetchpriority="high"></span>
+      <span class="ticket">
+        <input type="radio" name="glaze" value="white" data-name="Speckled white" checked>
+        <span class="name">Speckled white</span>
+        <span class="stock">In stock</span>
+      </span>
+    </label>
+
+    <label class="bowl">
+      <span class="pic"><img src="img/shelf-green.webp" width="1124" height="760" alt="Drawing of the bowl in grey-green, darker in the throwing rings."></span>
+      <span class="ticket">
+        <input type="radio" name="glaze" value="green" data-name="River green">
+        <span class="name">River green</span>
+        <span class="stock">In stock</span>
+      </span>
+    </label>
+
+    <label class="bowl is-out">
+      <span class="pic"><img class="ink" src="img/shelf-ink.webp" width="1124" height="760" alt="Drawing of the bowl left uncoloured, because this glaze is sold out."><img class="paint" src="img/shelf-treacle.webp" width="1124" height="760" alt=""></span>
+      <span class="ticket">
+        <input type="radio" name="glaze" value="treacle" data-name="Treacle" data-out>
+        <span class="name">Treacle</span>
+        <span class="stock">Sold out until the next firing</span>
+      </span>
+    </label>
+  </fieldset>
+
+  <div class="order">
+    <div class="sum" aria-live="polite">
+      <!-- shown when the chosen glaze is in stock -->
+      <div data-when="in">
+        <p class="chosen"><span data-glaze>Speckled white</span>, £42.95 delivered</p>
+        <p>£38 and £4.95 UK delivery.<!-- CHECK: delivery price --> You have 14 days after it arrives to change your mind.</p>
+      </div>
+      <!-- shown when it is sold out -->
+      <div data-when="out" hidden>
+        <p class="chosen"><span data-glaze>Treacle</span> is sold out until our next firing</p>
+        <p>Write to us now and we’ll email you once, when it’s out of the kiln. There’s nothing to pay until then.</p><!-- CHECK: add the firing date here as soon as there is one -->
+      </div>
+    </div>
+
+    <div class="act">
+      <a class="button" id="order" href="mailto:hello@mudlarkanddaughter.example?subject=Breakfast%20bowl%20in%20Speckled%20white">Order by email</a>
+      <details class="copy" id="copy">
+        <summary>Or copy the message</summary>
+        <p>Send this to <strong id="address">hello@mudlarkanddaughter.example</strong></p>
+        <textarea id="message" rows="9" readonly aria-label="Message to send us">Please send me a breakfast bowl in Speckled white. My name and address:</textarea>
+        <button type="button" class="plain" id="copy-button">Copy address and message</button>
+        <span role="status" id="copied"></span>
+      </details>
+    </div>
+
+    <noscript><p>Scripts are off in your browser, so please say in your email which glaze you’d like.</p></noscript>
+
+    <p class="photos">We’re still waiting for photographs, so these are drawings. <span data-when="in">When you write, we’ll send a photo of the actual bowl, the total and the posting day. You pay after that.</span><span data-when="out" hidden>When we email you about the new bowls, we’ll send a photo of a real one.</span></p><!-- CHECK: is the studio happy to promise this? -->
+  </div>
+</section>
+
+<!-- DRAFT NOTE: delete this paragraph when the facts marked CHECK in this file are confirmed. -->
+<p class="draft"><strong>Draft page.</strong> The studio still has to confirm the glaze names, measurements, delivery price, care advice and email address, and that it can send a photo with each order.</p>
+
+<!-- 2. Size -->
+<section class="size" aria-labelledby="size-title">
+  <div class="words">
+    <h2 id="size-title">Room for porridge with fruit on top</h2>
+    <p>It’s 15.7 cm across and 7.2 cm high, and holds 600 ml when you fill it to a finger below the rim. Every one is thrown by hand, so allow a few millimetres either way.</p><!-- CHECK: measurements -->
+    <p>We’ve drawn it the way archaeologists record the pots that come out of river mud. The left half is cut open to show how thick the wall is. The right half is the outside.</p>
+  </div>
+  <figure class="section">
+    <svg viewBox="0 0 1120.8 556" role="img" aria-label="Measured drawing of the bowl next to a tin of beans. The bowl is 15.7 cm across and 7.2 cm high. The tin is taller but half as wide.">
+      <defs><clipPath id="half"><rect x="418.40000000000003" y="0" width="328" height="460"/></clipPath></defs>
+      <path class="food" d="M418.40000000000003 206.4L127 206.4L127.2 207.2L128.8 215.6L130.8 224.4L132.8 233.6L135.2 242.8L137.6 252L140.4 261.2L143.2 270.8L146.4 280.4L149.6 289.6L153.6 299.2L157.6 308L162 316.8L167.2 325.2L172.4 333.6L178 341.6L184 348.8L190.4 356L197.2 362.4L204.8 368.8L212.8 374.4L220.8 379.6L229.6 384.4L238.4 388.8L247.6 392.8L257.6 396.4L267.6 399.2L278 402L288.4 404.4L298.4 406.4L308.4 408L318.4 409.6L328.4 410.4L338.4 411.6L348.4 412L358.4 412.8L369.2 413.2L380.8 413.6L392 414L402.8 414L412 414.4L418.4 414.4Z"/>
+      <path class="line" d="M127 206.4H418.40000000000003" stroke-dasharray="10 8"/>
+      <path class="line" d="M114.4 166.4H418.40000000000003"/>
+      <path class="wall" d="M418.4 431.2L411.2 431.2L401.6 431.2L389.6 431.2L377.2 431.6L365.2 431.6L354.4 432L344.4 432.4L334 432.8L324 433.2L314.4 433.6L306.4 434.4L300.4 436L296.4 438.4L294.8 441.2L294 444.4L294 447.6L294.4 450.8L293.6 452.8L292.4 454L291.6 454.8L290.4 455.6L289.2 455.6L288 456L286.4 456L284.4 456.4L282.4 456.4L280 456.4L277.6 456.4L275.6 456.4L273.6 456L272 455.6L270.8 455.6L269.6 454.8L268.8 454.4L268 453.6L267.2 452L266.8 450L266.4 447.6L266.4 444.4L266.4 441.6L266 438.8L265.6 436L265.2 433.6L264.8 431.6L264.4 430L263.6 428L261.6 425.6L258.4 423.2L253.6 420.4L247.2 418L240 414.8L232 411.6L224 408L216.4 403.2L208.4 397.6L200.4 391.6L191.6 384.8L183.6 377.6L175.6 370L168.4 362L162 353.6L156 344.8L150.4 335.2L145.6 325.6L140.8 316L136.4 306L132.4 296L129.2 285.6L126 275.2L123.2 264.4L120.8 254L118.4 244L116 234L114 223.2L112 213.2L110 203.6L108.4 194.8L107.2 188L106 183.2L105.2 179.6L104.4 177.2L104 175.6L104 174.4L104 172.8L104.4 171.2L105.2 169.6L106 168.4L107.2 167.2L108.4 166.8L109.6 166.4L110.8 166.4L112.4 166.4L114 166.8L115.6 167.6L116.8 168.8L118.4 171.2L119.6 174.4L120.8 178L121.6 182.8L122.8 187.6L124 193.6L125.6 200L127.2 207.2L128.8 215.6L130.8 224.4L132.8 233.6L135.2 242.8L137.6 252L140.4 261.2L143.2 270.8L146.4 280.4L149.6 289.6L153.6 299.2L157.6 308L162 316.8L167.2 325.2L172.4 333.6L178 341.6L184 348.8L190.4 356L197.2 362.4L204.8 368.8L212.8 374.4L220.8 379.6L229.6 384.4L238.4 388.8L247.6 392.8L257.6 396.4L267.6 399.2L278 402L288.4 404.4L298.4 406.4L308.4 408L318.4 409.6L328.4 410.4L338.4 411.6L348.4 412L358.4 412.8L369.2 413.2L380.8 413.6L392 414L402.8 414L412 414.4L418.4 414.4Z"/>
+      <image id="side" href="img/side-white.webp" x="418.40000000000003" y="149.5" width="325" height="325"/>
+      <path class="line" d="M418.40000000000003 166.4V431.2"/>
+      <path class="line" d="M104 122H732.8M104 110v24M732.8 110v24M60 166.4V456M48 166.4h24M48 456h24"/>
+      <text x="418.40000000000003" y="104" text-anchor="middle">15.7 cm</text>
+      <text x="42" y="312" text-anchor="middle" transform="rotate(-90 42 312)">7.2 cm</text>
+      <text x="404.4" y="272" text-anchor="end">600 ml<tspan class="long"> to the dashes</tspan></text>
+      <path class="tin line" d="M812.8000000000001 30q0 -10 10 -10h272q10 0 10 10v416q0 10 -10 10h-272q-10 0 -10 -10z"/><path class="line" d="M812.8000000000001 38h292M812.8000000000001 438h292M813.8000000000001 307.8h290M813.8000000000001 281.6h290M813.8000000000001 255.4h290M813.8000000000001 220.6h290M813.8000000000001 194.4h290M813.8000000000001 168.2h290"/>
+      <text class="long" x="958.8" y="500" text-anchor="middle">400 g tin of beans</text>
+      <text class="short" x="958.8" y="516" text-anchor="middle">Tin of beans</text>
+      <rect x="318.40000000000003" y="516" width="40" height="9" class="wall"/><rect x="358.40000000000003" y="516" width="40" height="9" fill="none" class="line"/><rect x="398.40000000000003" y="516" width="40" height="9" class="wall"/><rect x="438.40000000000003" y="516" width="40" height="9" fill="none" class="line"/><rect x="478.40000000000003" y="516" width="40" height="9" class="wall"/><text x="530.4000000000001" y="529">5 cm</text>
+    </svg>
+  </figure>
+</section>
+
+<!-- 3. Inside -->
+<section class="inside" aria-labelledby="inside-title">
+  <div class="words">
+    <h2 id="inside-title">The inside is the part you’ll look at most</h2>
+    <p>The rings are finger marks from the wheel. Glaze runs thin over the rim and gathers at the bottom, a little differently each time, so yours won’t match these drawings exactly.</p>
+  </div>
+  <!-- When photographs exist: replace img/top-*.webp (from straight above, 1220 x 1090). -->
+  <ul class="table">
+    <li><img src="img/top-white.webp" width="1220" height="1090" loading="lazy" alt="Drawing of the white bowl from above.">
+      <h3>Speckled white</h3><p>A warm white. Iron in the clay comes through as brown freckles.</p></li>
+    <li><img src="img/top-green.webp" width="1220" height="1090" loading="lazy" alt="Drawing of the green bowl from above.">
+      <h3>River green</h3><p>Grey-green, darker where it settles in the rings and at the bottom.</p></li>
+    <li><img src="img/top-treacle.webp" width="1220" height="1090" loading="lazy" alt="Drawing of the brown bowl from above.">
+      <h3>Treacle</h3><p>Dark brown, turning amber where it runs thin. Sold out until the next firing.</p></li>
+  </ul>
+</section>
+
+<!-- 4. Facts -->
+<section class="facts" aria-labelledby="facts-title">
+  <h2 id="facts-title">Before you order</h2>
+  <div class="answers">
+    <div><h3>UK delivery is £4.95</h3><p>We tell you the posting day when we answer your email. If you live outside the UK, ask us for a price first.</p></div>
+    <div><h3>If it arrives broken, we put it right</h3><p>Send us a picture of the damage and choose another bowl or your money back.</p></div>
+    <div><h3>You have 14 days to change your mind</h3><p>Count from the day it arrives. Email us, post it back unused, and we refund the bowl and the delivery you paid. The postage back is yours to pay.</p></div>
+    <div><h3>It can go in the dishwasher and the microwave</h3><p>Keep it out of the oven, and let it cool before you wash it.</p></div><!-- CHECK: care -->
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p class="maker">Mudlark &amp; Daughter</p>
+  <p>Ask us anything about the bowl. One of the two people who make it will answer.</p>
+  <p><a href="mailto:hello@mudlarkanddaughter.example">hello@mudlarkanddaughter.example</a></p>
+  <p><a href="#glazes">Back to the glazes</a></p>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <p><strong data-glaze>Speckled white</strong> <span id="bar-note">£42.95 delivered</span></p>
+  <a class="button" id="bar-order" href="#order">Order by email</a>
+</div>
+
+<script src="page.js"></script>
+</body>
+</html>

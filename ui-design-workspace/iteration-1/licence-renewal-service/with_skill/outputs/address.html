@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Has your address changed? – Renew your driving licence – Transport Department</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="draft.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<p class="draft-note"><span class="wrap">Draft. The department must confirm anything with a <span class="sample">dotted line</span> under it.</span></p>
+<header class="site-header">
+  <div class="wrap">
+    <p class="body-name">Transport Department</p>
+    <a class="service-name" href="index.html">Renew your driving licence</a>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <a class="back" id="back" href="index.html">Back</a>
+
+  <div class="problem" id="problem" tabindex="-1" role="alert" aria-labelledby="problem-title" hidden>
+    <h2 id="problem-title">There is a problem</h2>
+    <p><a id="problem-link" href="#moved-yes"></a></p>
+  </div>
+
+  <form class="question" id="address-form" action="check-answers.html" method="post">
+    <fieldset aria-describedby="hint">
+      <legend><h1>Has your address changed?</h1></legend>
+      <div class="with-card" id="answers">
+        <p class="lead" id="hint">Check the address on your licence card.</p>
+        <figure class="drawing">
+          <svg viewBox="0 0 320 202" width="320" height="202" role="img" aria-label="Drawing of a licence card. The address is at the bottom, to the right of your photo.">
+        <rect class="d-card" x="1.5" y="1.5" width="317" height="199" rx="16" stroke-width="3" fill="#fff" stroke="#000"/>
+        <text class="d-word" x="18" y="37" font-size="23">Driving licence</text>
+        <rect class="d-photo" x="18" y="54" width="88" height="126" stroke-width="3" fill="#fff" stroke="#000"/>
+        <circle class="d-person" cx="62" cy="102" r="20" fill="#777"/>
+        <path class="d-person" d="M28 178.5c0-26 14-42 34-42s34 16 34 42z" fill="#777"/>
+        <rect class="d-line" x="126" y="56" width="150" height="9" fill="#777"/>
+        <rect class="d-line" x="126" y="74" width="104" height="9" fill="#777"/>
+        <rect class="d-line" x="126" y="98" width="132" height="9" fill="#777"/>
+        <rect class="d-look" x="120" y="120" width="184" height="60" stroke-width="3" fill="#fff" stroke="#000"/>
+        <text class="d-word" x="132" y="159" font-size="25">Address</text>
+      </svg>
+        </figure>
+
+        <p class="wrong" id="moved-error" hidden><span class="unseen">Error: </span><span></span></p>
+        <input class="radio" type="radio" name="moved" id="moved-yes" value="yes" required>
+        <label class="choice" for="moved-yes">Yes, I have moved</label>
+        <input class="radio" type="radio" name="moved" id="moved-no" value="no" required>
+        <label class="choice" for="moved-no">No, it is the same</label>
+
+        <div class="new-address" id="new-address">
+          <label for="address">Your new address</label>
+          <p id="address-hint">Write it as you would on an envelope. We print it on your new licence and post the licence there.</p>
+          <p class="wrong" id="address-error" hidden><span class="unseen">Error: </span><span></span></p>
+          <textarea id="address" name="address" rows="5" autocomplete="street-address" aria-describedby="address-hint"></textarea>
+        </div>
+      </div>
+    </fieldset>
+    <button class="button" type="submit">Continue</button>
+  </form>
+
+  <details class="aside">
+    <summary>I do not have my licence card with me</summary>
+    <p>Choose yes if you have moved home since you got your last licence.</p>
+    <p>If your card is lost or stolen, call <span class="sample">555 0142</span> before you go on.</p>
+  </details>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <h2>Need help?</h2>
+    <p>Call <a class="phone" href="tel:5550142"><span class="sample">555 0142</span></a>, <span class="sample">Monday to Friday, 8am to 6pm</span>.</p>
+    <p>Or go to any Transport Department office. Take your licence card with you.</p>
+    <p class="real">To check that this is the real service, look at the web address at the top of your screen. It should start with <span class="sample">licences.transport.example</span></p>
+    <ul class="footer-links">
+      <li><a href="not-in-draft.html">Privacy: who sees your answers</a></li>
+      <li><a href="not-in-draft.html">Accessibility statement</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="service.js"></script>
+</body>
+</html>

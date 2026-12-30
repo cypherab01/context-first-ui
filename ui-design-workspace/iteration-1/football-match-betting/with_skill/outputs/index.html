@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Leeds 1–1 Everton, 63' | Touchline</title>
+<meta name="description" content="Live prices for Leeds v Everton. 18+.">
+<meta name="theme-color" content="#3a2038">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%233a2038'/%3E%3Cpath d='M0 20h18M22 20h3M29 20h3' stroke='%23f8f4f8' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#markets">Skip to prices</a>
+
+<svg hidden>
+  <symbol id="i-tick" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="currentColor" stroke-width="2.5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 10 10"><path d="M5 1 9.5 9h-9z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 10 10"><path d="M5 9 .5 1h9z" fill="currentColor"/></symbol>
+</svg>
+
+<header class="night" id="top">
+  <div class="top wrap">
+    <p class="brand">Touchline</p>
+    <p class="balance"><span id="balance-label">Balance</span> <b id="balance">£37.50</b></p>
+    <p class="legal"><b>18+</b> <span>Gambling Commission licence <span class="gap">to come</span></span> <button type="button" class="link" data-open="limits">Safer gambling</button></p>
+  </div>
+
+  <div class="match wrap">
+    <div class="place">
+      <p><b>Elland Road</b></p>
+      <p>Wednesday 23 December</p>
+      <p>Kick-off 19:45</p>
+    </div>
+
+    <div class="score cols" id="score">
+      <h1 class="vh" id="h1">Leeds v Everton, live</h1>
+      <div class="side"><p class="team">Leeds</p><p class="num" id="numL" data-first="1">1</p><p class="who" id="whoL">Marsden 24'</p></div>
+      <div class="between"><p class="clock" id="clock">62:20</p><p class="half" id="half">63rd minute</p>
+        <p class="now" id="now"></p></div>
+      <div class="side"><p class="team">Everton</p><p class="num" id="numE" data-first="1">1</p><p class="who" id="whoE">Dacey 51'</p></div>
+    </div>
+
+    <nav class="dock" aria-label="Your account and slip">
+      <button type="button" class="dock-b" data-open="limits"><b id="dock-session">48 min, −£5.00</b><span>Limits and breaks</span></button>
+      <button type="button" class="dock-b only-phone" data-open="bets" aria-expanded="false" aria-controls="bets"><b id="dock-bets">1 open</b><span>My bets</span></button>
+      <button type="button" class="dock-b only-phone" id="dock-slip" data-open="slip" aria-expanded="false" aria-controls="slip"><b id="dock-picks">Empty</b><span>Bet slip</span></button>
+    </nav>
+  </div>
+
+  <div class="line" id="line" role="img" aria-label="62 of 90 minutes played. Goals at 24 and 51 minutes."><i class="played"></i><i class="rest"></i></div>
+</header>
+
+<div class="bar" id="bar" aria-hidden="true"><div class="wrap"><div class="cols">
+  <p>Leeds <b id="barL">1</b></p><p><b id="barC">62:20</b></p><p>Everton <b id="barE">1</b></p>
+</div></div></div>
+
+<div class="page wrap">
+  <main id="markets" tabindex="-1">
+    <div class="before">
+      <p>Scores, prices and TV pictures can run behind the match. Others may have newer information.</p>
+      <fieldset class="format"><legend class="vh">Show prices as</legend>
+        <label><input type="radio" name="fmt" value="frac" checked><span>15/8</span><span class="vh">, fractions</span></label>
+        <label><input type="radio" name="fmt" value="dec"><span>2.88</span><span class="vh">, decimals</span></label>
+      </fieldset>
+    </div>
+    <h2 class="vh">Main markets</h2>
+    <div id="book"><noscript><p class="stop">Live prices need JavaScript. Turn it on to see them.</p></noscript></div>
+  </main>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">Match so far</h2>
+    <table class="facts"><caption class="vh">Match statistics</caption>
+      <thead class="vh"><tr><th scope="col">Leeds</th><th scope="col">Statistic</th><th scope="col">Everton</th></tr></thead>
+      <tbody id="facts"></tbody></table>
+    <ol class="log" id="log"></ol>
+  </section>
+
+  <div class="yours" id="yours">
+    <section class="panel" id="slip" aria-labelledby="slip-h">
+      <div class="panel-head"><h2 id="slip-h" tabindex="-1">Bet slip</h2><p data-mini></p><button type="button" class="link" data-close>Close</button></div>
+      <div class="panel-body" id="slip-body"></div>
+      <div class="panel-foot" id="slip-foot" hidden>
+        <p class="total"><span>Total stake</span> <b id="total">£0.00</b></p>
+        <p class="why" id="why"></p>
+        <div class="pair"><button type="button" class="btn" id="clear">Clear slip</button><button type="button" class="btn main" id="place" aria-describedby="why">Place bet</button></div>
+      </div>
+    </section>
+    <section class="panel" id="bets" aria-labelledby="bets-h">
+      <div class="panel-head"><h2 id="bets-h" tabindex="-1">My bets on this match</h2><button type="button" class="link" data-close>Close</button></div>
+      <div class="panel-body" id="bets-body"></div>
+    </section>
+  </div>
+</div>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <section><h2>If gambling stops being fun</h2>
+      <p>Free, private help at any hour from the National Gambling Helpline: <a href="tel:+448088020133">0808 8020 133</a>.</p>
+      <p>Block yourself from every licensed gambling site in Great Britain with <a href="https://www.gamstop.co.uk/">GAMSTOP</a>.</p>
+      <p><button type="button" class="link" data-open="limits">Set a limit or take a break here</button></p></section>
+    <section><h2>How these bets settle</h2>
+      <p>All markets settle on 90 minutes plus stoppage time. Extra time does not count.</p>
+      <p>Returns are worked out from the fraction, to the nearest penny. Decimals are rounded for display.</p>
+      <p>A bet is placed only when you see “Bet accepted” with a reference.</p></section>
+    <section><h2>Touchline</h2>
+      <p>For people aged 18 and over. Licensed and regulated in Great Britain by the <a href="https://www.gamblingcommission.gov.uk/public-register">Gambling Commission</a>, <span class="gap">licence number, company name and address to come</span>.</p></section>
+  </div>
+  <details class="wrap proto"><summary>Prototype controls (not part of the site)</summary>
+    <p>The match, prices, players and account are made up. Use these to bring up a state without waiting for it.</p>
+    <div class="proto-b">
+      <button type="button" data-demo="shorter">Shorten my pick</button><button type="button" data-demo="longer">Lengthen my pick</button>
+      <button type="button" data-demo="corner">Pause for a corner</button><button type="button" data-demo="goalL">Leeds goal</button><button type="button" data-demo="goalE">Everton goal</button>
+      <button type="button" data-demo="offline">Drop or restore connection</button><button type="button" data-demo="signout">Sign me out</button>
+      <button type="button" data-demo="reality">Time check</button><button type="button" data-demo="finish">Jump to full time</button><button type="button" data-demo="reset">Start again</button>
+    </div>
+  </details>
+</footer>
+
+<dialog id="limits" class="sheet" aria-labelledby="limits-h">
+  <div class="panel-head"><h2 id="limits-h" tabindex="-1">Limits and breaks</h2><button type="button" class="link" data-close>Close</button></div>
+  <div class="panel-body">
+    <dl class="session" id="session"></dl>
+    <section id="limit-rows"></section>
+    <section class="block"><h3>Time check</h3>
+      <label class="field" for="every">Stop me and show my time and result every</label>
+      <select id="every"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60" selected>1 hour</option><option value="120">2 hours</option></select>
+      <p class="ok" id="every-ok" role="status"></p></section>
+    <form class="block" id="break" novalidate><h3>Take a break</h3>
+      <p id="break-what">No betting and no deposits until it ends, and it cannot be cut short. Open bets still run, winnings go to your balance, and you can still withdraw.</p>
+      <fieldset aria-describedby="break-what"><legend class="vh">How long</legend>
+        <label class="radio"><input type="radio" name="len" value="1"> 24 hours</label>
+        <label class="radio"><input type="radio" name="len" value="7"> 1 week</label>
+        <label class="radio"><input type="radio" name="len" value="30"> 1 month</label>
+        <label class="radio"><input type="radio" name="len" value="42"> 6 weeks</label></fieldset>
+      <p class="err" id="break-err" role="alert"></p>
+      <button class="btn main" id="break-go">Start a break</button></form>
+    <section class="block"><h3>Stop for longer</h3>
+      <p>Block yourself from every licensed gambling site in Great Britain, for six months or more, with <a href="https://www.gamstop.co.uk/">GAMSTOP</a>.</p>
+      <p>Talk to someone free at any hour: <a href="tel:+448088020133">0808 8020 133</a>, National Gambling Helpline.</p></section>
+  </div>
+</dialog>
+
+<dialog id="reality" class="ask" aria-labelledby="reality-h">
+  <h2 id="reality-h">Time check</h2>
+  <p id="reality-text"></p>
+  <div class="four"><button type="button" class="btn" data-rc="break">Take a break</button><button type="button" class="btn" data-rc="bets">See my bets</button><button type="button" class="btn" data-rc="out">Log out</button><button type="button" class="btn" data-rc="stay">Keep going</button></div>
+</dialog>
+
+<p class="vh" id="say" role="status"></p>
+<script src="feed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

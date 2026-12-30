@@ -1,0 +1,11 @@
+/* Review aid. Delete the draft.css line from each page to hide the note and the dotted marks. */
+.draft-note {
+  display: block;
+  max-width: none;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: var(--text-note);
+}
+.draft-note .wrap { display: block; }
+.sample { border-bottom: 2px dotted var(--rule); }
+.button .sample { border-bottom-color: var(--ground); }

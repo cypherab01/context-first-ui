@@ -1,0 +1,6 @@
+bookman-light.woff2 and bookman-demi.woff2 are URW Bookman Light and Demi from urw-base35-fonts,
+converted to WOFF2 in December 2026, with the same set of characters.
+
+Copyright 2015 URW Software; 2013, 2014 (URW)++ Design & Development.
+GNU Affero General Public License version 3 with a font exception. Full text: COPYRIGHT.txt.
+Source files: https://github.com/ArtifexSoftware/urw-base35-fonts

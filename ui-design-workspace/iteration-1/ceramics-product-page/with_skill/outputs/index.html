@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-draft>
+<!-- data-draft shows the red dotted marks, the photo slots and the strip at the top.
+     When every marked fact is right, delete data-draft from the line above. -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Breakfast bowl, £38 | Mudlark &amp; Daughter</title>
+  <meta name="description" content="A hand-thrown breakfast bowl in three glazes, £38. Made and fired in small batches by the two of us at Mudlark &amp; Daughter.">
+  <meta name="theme-color" content="#afbfca">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>.pick--in, #basket-open, #draft-off { display: none; }</style></noscript>
+</head>
+<body>
+
+<!-- Drawings. One unit is one millimetre, so if the bowl changes size, the paths change with it. -->
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <path id="p-half" d="M0 70H36C35.9 69.3 35.6 67.3 35.4 66C35.2 64.7 34.9 62.7 34.8 62C37 61.1 43.6 59.5 48 56.8C52.4 54 57.3 50 61 45.5C64.7 41 67.6 34.8 70 29.5C72.4 24.2 74 18.6 75.2 14C76.5 9.4 77.1 4.1 77.5 2.1A2.1 2.1 0 0 0 75.4 0H0Z"/>
+    <path id="p-full" d="M-36 70H36C35.9 69.3 35.6 67.3 35.4 66C35.2 64.7 34.9 62.7 34.8 62C37 61.1 43.6 59.5 48 56.8C52.4 54 57.3 50 61 45.5C64.7 41 67.6 34.8 70 29.5C72.4 24.2 74 18.6 75.2 14C76.5 9.4 77.1 4.1 77.5 2.1A2.1 2.1 0 0 0 75.4 0H-75.4A2.1 2.1 0 0 0 -77.5 2.1C-77.1 4.1 -76.5 9.4 -75.2 14C-74 18.6 -72.4 24.2 -70 29.5C-67.6 34.8 -64.7 41 -61 45.5C-57.3 50 -52.4 54 -48 56.8C-43.6 59.5 -37 61.1 -34.8 62C-34.9 62.7 -35.2 64.7 -35.4 66C-35.6 67.3 -35.9 69.3 -36 70Z"/>
+    <path id="p-inside" d="M0 57C-3.7 56.9 -15 56.9 -22 56.2C-29 55.5 -36.3 54.8 -42 52.6C-47.7 50.4 -52.1 47.1 -56 43.2C-59.9 39.3 -63 33.9 -65.5 29C-68 24.1 -69.6 18.5 -70.9 14C-72.2 9.5 -72.9 4.1 -73.3 2.1A2.1 2.1 0 0 0 -75.4 0H0Z"/>
+    <clipPath id="c-half"><use href="#p-half"/></clipPath>
+    <clipPath id="c-full"><use href="#p-full"/></clipPath>
+    <clipPath id="c-inside"><use href="#p-inside"/></clipPath>
+
+    <!-- The coat of glaze on the right-hand side: thin at the rim, thick where it runs down, bare at the foot -->
+    <g id="coat">
+      <path fill="var(--g)" d="M0 -1H80V58.2C68 57.4 58 58.8 47 57.6S26 59.2 15 58 4 58.4 0 58.2Z"/>
+      <path fill="var(--g-thick)" d="M0 50.6C8 49.4 14 51.8 24 50.4S40 52 50 49.6 68 51.4 80 50.6V58.2C68 57.4 58 58.8 47 57.6S26 59.2 15 58 4 58.4 0 58.2Z"/>
+      <path fill="var(--g-thin)" d="M0 -1H80V3.2C70 3.9 60 2.5 49 3.3S28 2.7 18 3.6 6 3 0 3.2Z"/>
+      <path fill="none" stroke="var(--g-thick)" stroke-width=".35" d="M0 9.5H80M0 14H80M0 20.5H80M0 25H80M0 32H80M0 36.5H80M0 44H80"/>
+      <g fill="none" stroke="var(--pipeclay-speck)" stroke-linecap="round" style="opacity:var(--g-speck)">
+        <path stroke-width=".5" d="M26 47.3h.01M45.1 8.6h.01M4.8 32.9h.01M19.8 26.9h.01M18.5 23h.01M44.7 34.8h.01M43.5 20.2h.01M24.2 14.5h.01M22 19.5h.01M14.4 49h.01M18.1 40.3h.01M15 43.2h.01M40.1 23.5h.01M31.6 45.3h.01M37.5 39.1h.01M47.4 14.8h.01M10.9 35.2h.01M36.3 17.1h.01M55.6 46.3h.01"/>
+        <path stroke-width=".85" d="M7.4 27.7h.01M5.4 11.2h.01M33 27.4h.01M36.5 7.9h.01M8.1 39.7h.01M66.8 17.8h.01M47.1 51.3h.01M60.4 13.3h.01M53.5 24.7h.01M6.5 19.2h.01M23.1 35.3h.01M31.4 8.2h.01M48.9 6.3h.01M53.5 41.7h.01M37.4 45.9h.01M63.2 5h.01M58.5 38.4h.01"/>
+      </g>
+    </g>
+
+    <!-- A test tile: thin at the top edge, one coat, two coats, bare clay -->
+    <symbol id="tile" viewBox="0 0 96 48" preserveAspectRatio="xMidYMid slice">
+      <rect width="96" height="48" fill="var(--bare-clay)"/>
+      <path fill="var(--g)" d="M0 0H96V40.5C84 39.6 76 41.4 64 40.4S44 41.6 32 40.6 12 41.4 0 40.4Z"/>
+      <path fill="var(--g-thick)" d="M0 25C10 24.2 20 26 32 25S52 25.8 64 24.8 84 25.8 96 25V40.5C84 39.6 76 41.4 64 40.4S44 41.6 32 40.6 12 41.4 0 40.4Z"/>
+      <path fill="var(--g-thin)" d="M0 0H96V3.6C84 4.4 74 3 62 3.8S40 3.2 30 4 12 3.2 0 3.8Z"/>
+      <path fill="none" stroke="var(--pipeclay-speck)" stroke-width=".9" stroke-linecap="round" style="opacity:var(--g-speck)" d="M8 12h.01M17 20h.01M23 9h.01M29 30h.01M36 15h.01M41 22h.01M46 10h.01M52 33h.01M55 18h.01M61 12h.01M67 28h.01M72 9h.01M78 20h.01M85 14h.01M90 31h.01M12 34h.01M39 36h.01M80 35h.01"/>
+    </symbol>
+
+    <symbol id="bowl-outside" viewBox="-78 0 156 70">
+      <g clip-path="url(#c-full)">
+        <rect x="-80" width="160" height="70" fill="var(--bare-clay)"/>
+        <use href="#coat"/><use href="#coat" transform="translate(-79.8 0)"/>
+      </g>
+      <use href="#p-full" fill="none" stroke="var(--ink)" stroke-width="1"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#buy">Skip to the glazes</a>
+
+<aside class="draft" aria-label="Draft notes">
+  <div class="wrap draft__in">
+    <p><strong>Draft.</strong> <span class="tbc">Red dots</span> mark guesses to check.</p>
+    <button class="text-button" type="button" id="draft-off">See it as a customer</button>
+  </div>
+</aside>
+
+<header class="top">
+  <div class="wrap top__in">
+    <p class="top__name">Mudlark &amp; Daughter</p>
+    <button class="text-button" type="button" id="basket-open">Basket<span id="basket-count"></span></button>
+  </div>
+</header>
+
+<!-- The numbers the script adds up. Change the price or the delivery here and in the words below. -->
+<main id="main" data-price="38" data-delivery="5.50" data-email="hello@mudlarkanddaughter.example">
+
+  <div class="stage">
+    <div class="wrap stage__in">
+      <h1 class="name">Breakfast bowl</h1>
+      <p class="price">£38</p>
+      <figure class="bowl">
+        <svg viewBox="-88 -14 176 84" role="img" aria-label="Scale drawing of the bowl from the side, 15.5 cm across and 7 cm tall. The left half is cut away to show an even wall and a thick base. The right half shows the glaze stopping just above a bare clay foot.">
+          <g clip-path="url(#c-inside)">
+            <rect x="-80" width="80" height="60" fill="var(--g-inside)"/>
+            <path fill="var(--g-thin)" d="M0 -1H-80V3C-70 3.7 -60 2.4 -49 3.1S-28 2.6 -18 3.4 -6 2.9 0 3.2Z"/>
+            <path fill="none" stroke="var(--g-ink)" stroke-width=".7" stroke-dasharray="2.4 1.8" d="M0 19H-73"/>
+          </g>
+          <path fill="var(--ink)" d="M0 64L-26.5 64.4L-29 70L-36 70C-35.9 69.3 -35.6 67.3 -35.4 66C-35.2 64.7 -34.9 62.7 -34.8 62C-37 61.1 -43.6 59.5 -48 56.8C-52.4 54 -57.3 50 -61 45.5C-64.7 41 -67.6 34.8 -70 29.5C-72.4 24.2 -74 18.6 -75.2 14C-76.5 9.4 -77.1 4.1 -77.5 2.1A2.1 2.1 0 0 1 -73.3 2.1C-72.9 4.1 -72.2 9.5 -70.9 14C-69.6 18.5 -68 24.1 -65.5 29C-63 33.9 -59.9 39.3 -56 43.2C-52.1 47.1 -47.7 50.4 -42 52.6C-36.3 54.8 -29 55.5 -22 56.2C-15 56.9 -3.7 56.9 0 57Z"/>
+          <path fill="none" stroke="var(--clay)" stroke-width=".7" d="M-73.3 2.1C-72.9 4.1 -72.2 9.5 -70.9 14C-69.6 18.5 -68 24.1 -65.5 29C-63 33.9 -59.9 39.3 -56 43.2C-52.1 47.1 -47.7 50.4 -42 52.6C-36.3 54.8 -29 55.5 -22 56.2C-15 56.9 -3.7 56.9 0 57"/>
+          <path fill="none" stroke="var(--ink)" stroke-width=".7" d="M-75.4 0H0"/>
+          <g clip-path="url(#c-half)">
+            <rect width="80" height="70" fill="var(--bare-clay)"/>
+            <use href="#coat"/>
+          </g>
+          <use href="#p-half" fill="none" stroke="var(--ink)" stroke-width=".7"/>
+          <path fill="none" stroke="var(--ink)" stroke-width=".35" d="M0 -14V70M-77.5 -8H77.5M-77.5 -10.5V-5.5M77.5 -10.5V-5.5M83.5 0V70M81 0H86"/>
+        </svg>
+        <p class="dim dim--across" aria-hidden="true"><span class="tbc">15.5 cm</span></p>
+        <p class="dim dim--tall" aria-hidden="true"><span class="tbc">7 cm</span></p>
+        <p class="dim dim--helping"><span class="tbc">400 ml</span> to here</p>
+      </figure>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="key">
+      <p>Cut in half, to show the wall</p>
+      <p>Outside, in
+        <span data-for="pipeclay"><span class="tbc">Pipeclay: milky white with iron specks</span></span>
+        <span data-for="rivet"><span class="tbc">Rivet: dark iron brown, rust at the rim</span></span>
+        <span data-for="bottle"><span class="tbc">Bottle: deep green, darker where it runs thick</span></span>
+      </p>
+    </div>
+
+    <div class="halves">
+      <div class="buy" id="buy">
+        <form id="order" novalidate>
+          <fieldset class="glazes">
+            <legend>Choose a glaze</legend>
+            <div class="glazes__row">
+              <!-- After a firing: set data-stock to "in" or "out" and change the words in glaze__stock. -->
+              <label class="glaze g-pipeclay" data-stock="in">
+                <svg class="tile" aria-hidden="true"><use href="#tile"/></svg>
+                <span class="glaze__name"><input type="radio" name="glaze" value="pipeclay" data-name="Pipeclay" checked> <span class="tbc">Pipeclay</span></span>
+                <span class="glaze__stock">In stock</span>
+              </label>
+              <label class="glaze g-rivet" data-stock="in">
+                <svg class="tile" aria-hidden="true"><use href="#tile"/></svg>
+                <span class="glaze__name"><input type="radio" name="glaze" value="rivet" data-name="Rivet"> <span class="tbc">Rivet</span></span>
+                <span class="glaze__stock">In stock</span>
+              </label>
+              <label class="glaze g-bottle" data-stock="out">
+                <svg class="tile" aria-hidden="true"><use href="#tile"/><line class="tile__out" x1="0" y1="100%" x2="100%" y2="0" stroke="var(--clay-field)" stroke-width="3"/></svg>
+                <span class="glaze__name"><input type="radio" name="glaze" value="bottle" data-name="Bottle"> <span class="tbc">Bottle</span></span>
+                <span class="glaze__stock">Sold out until the next firing</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="pick pick--in">
+            <div class="pick__row">
+              <div>
+                <label class="pick__label" for="qty">How many</label>
+                <div class="stepper">
+                  <button type="button" data-step="-1" aria-label="One fewer">−</button>
+                  <input id="qty" inputmode="numeric" autocomplete="off" value="1" aria-describedby="qty-note">
+                  <button type="button" data-step="1" aria-label="One more">+</button>
+                </div>
+              </div>
+              <button class="button" type="submit" id="add">Add to basket, £38</button>
+            </div>
+            <p class="note" id="qty-note" role="status"></p>
+            <div class="note added" id="added" role="status"></div>
+          </div>
+
+          <div class="pick pick--out">
+            <p><strong><span data-glaze-name>Bottle</span> is sold out until the next firing.</strong>
+              <span class="draft-only tbc">Add the date here once you know it.</span></p>
+            <p>Email us and we’ll write back once, when it’s out of the kiln.</p>
+            <a class="button" id="tell-me" href="mailto:hello@mudlarkanddaughter.example?subject=Breakfast%20bowl%20in%20Bottle&amp;body=Please%20tell%20me%20when%20the%20breakfast%20bowl%20in%20Bottle%20is%20out%20of%20the%20kiln.">Tell me when it’s ready</a>
+            <p class="note">Opens your email app, already addressed to <span class="tbc">hello@mudlarkanddaughter.example</span>.</p>
+          </div>
+        </form>
+
+        <noscript><p class="note">The basket needs JavaScript. You can also just email us which glaze and how many: hello@mudlarkanddaughter.example</p></noscript>
+
+        <ul class="terms">
+          <li><span class="tbc">£5.50</span> UK delivery, <span class="tbc">however many bowls</span></li>
+          <li>Posted within <span class="tbc">3 working days</span></li>
+          <li>Arrives broken? We replace it or refund you</li>
+          <li>14 days to change your mind</li>
+        </ul>
+      </div>
+
+      <div class="about">
+        <p class="lead">Wide enough for fruit on top and deep enough that the milk stays in. We throw each one by hand, so yours will be close to this drawing but not identical.</p>
+        <dl class="facts">
+          <dt>Size</dt><dd><span class="tbc">15.5 cm across, 7 cm tall</span></dd>
+          <dt>Holds</dt><dd><span class="tbc">700 ml to the brim</span></dd>
+          <dt>Weighs</dt><dd><span class="tbc">about 410 g</span></dd>
+          <dt>Clay</dt><dd><span class="tbc">Buff stoneware, bare at the foot</span></dd>
+          <dt>Washing</dt><dd><span class="tbc">Dishwasher and microwave are fine</span></dd>
+        </dl>
+        <p class="no-photos">We haven’t photographed the bowls yet, so the colours here are drawn. <a href="mailto:hello@mudlarkanddaughter.example?subject=A%20picture%20of%20the%20breakfast%20bowl">Email us</a> and <span class="tbc">we’ll send a phone picture of the one you’d get</span>.</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap size" aria-labelledby="size-h">
+    <h2 id="size-h">Four of them stack <span class="tbc">13 cm</span> high</h2>
+    <p class="size__text">Drawn to one scale, next to an ordinary mug and an egg.</p>
+    <ul class="line-up">
+      <li><div class="line-up__stand"><svg style="--w:44;--h:57" viewBox="0 0 44 57" aria-hidden="true"><path class="outline" d="M22 .5C33 .5 43.5 21 43.5 35.5S34 56.5 22 56.5.5 50 .5 35.5 11 .5 22 .5Z"/></svg></div><p>Egg</p></li>
+      <li><div class="line-up__stand"><svg style="--w:112;--h:95" viewBox="0 0 112 95" aria-hidden="true"><path class="outline" d="M80 20H92C104 20 111 29 111 43S104 68 90 68H80V58H89C97 58 101 52 101 43.5S97 30 90 30H80Z"/><path class="outline" d="M.5.5H82.5V88Q82.5 94.5 76 94.5H7Q.5 94.5.5 88Z"/></svg></div><p>Mug, 9.5 cm</p></li>
+      <li><div class="line-up__stand"><svg style="--w:156;--h:70" viewBox="-78 0 156 70" aria-hidden="true"><use href="#bowl-outside" x="-78" width="156" height="70"/></svg></div><p>One bowl, <span class="tbc">7 cm</span></p></li>
+      <li class="stack"><div class="line-up__stand"><svg style="--w:156;--h:130" viewBox="-78 0 156 130" aria-hidden="true">
+        <use class="g-pipeclay" href="#bowl-outside" x="-78" y="0" width="156" height="70"/>
+        <use class="g-rivet" href="#bowl-outside" x="-78" y="20" width="156" height="70"/>
+        <use class="g-bottle" href="#bowl-outside" x="-78" y="40" width="156" height="70"/>
+        <use class="g-pipeclay" href="#bowl-outside" x="-78" y="60" width="156" height="70"/>
+      </svg></div><p>Four bowls, <span class="tbc">13 cm</span></p></li>
+    </ul>
+  </section>
+
+  <!-- Put an <img> inside a slot and it appears for customers. A slot with no <img> stays hidden from them.
+       Example: <figure class="shot" style="--ratio:1"><img src="rim.jpg" width="1200" height="1200" alt="Close up of the rim in Rivet"></figure> -->
+  <section class="wrap photos" aria-labelledby="photos-h">
+    <h2 id="photos-h">Photographs</h2>
+    <div class="photos__grid">
+      <figure class="shot" style="--ratio:1.5"><p><strong>All three glazes together</strong></p><p>On a table beside a window, camera a little above the rim. Daylight from one side, no flash. Landscape, 2400 × 1600.</p></figure>
+      <figure class="shot" style="--ratio:.8"><p><strong>In two hands</strong></p><p>With breakfast in it, so people can judge the size. Upright, 1600 × 2000.</p></figure>
+      <figure class="shot" style="--ratio:1"><p><strong>The rim, close up</strong></p><p>Near enough to see where the glaze goes thin. Square, 1600.</p></figure>
+      <figure class="shot" style="--ratio:1"><p><strong>The foot, upside down</strong></p><p>Bare clay and your mark. Square, 1600.</p></figure>
+    </div>
+  </section>
+
+  <section class="wrap before" aria-labelledby="before-h">
+    <h2 id="before-h">Before you buy</h2>
+    <div class="before__row"><h3>Yours won’t match the drawing exactly</h3><p>Hand-thrown bowls vary by <span class="tbc">up to 5 mm</span>, and glaze settles differently on each one. <span class="tbc">If you want a set that sits close together, say so in your order and we’ll pick them side by side.</span></p></div>
+    <div class="before__row"><h3>When a glaze sells out</h3><p>There are two of us and we fire in small batches. Once a glaze has gone, there’s no more of it until the next firing.</p></div>
+    <div class="before__row"><h3>Posting</h3><p><span class="tbc">£5.50 to anywhere in the UK, posted within 3 working days.</span> <span class="tbc">Outside the UK, email us first and we’ll tell you the cost.</span></p></div>
+    <div class="before__row"><h3>If it arrives broken</h3><p>Email us a picture. We’ll send another, or refund you if that glaze has gone.</p></div>
+    <div class="before__row"><h3>If you change your mind</h3><p>Tell us within 14 days of it arriving and send it back unused. We refund the bowl and the delivery. <span class="tbc">You pay the return postage.</span></p></div>
+    <div class="before__row"><h3>Oven</h3><p><span class="tbc">Not from cold into a hot oven.</span> Sudden heat can crack stoneware.</p></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p><strong>Mudlark &amp; Daughter</strong></p>
+    <p><a class="tbc" href="mailto:hello@mudlarkanddaughter.example">hello@mudlarkanddaughter.example</a></p>
+    <p class="draft-only"><span class="tbc">Your trading name and postal address go here. UK shops selling online have to show them.</span></p>
+  </div>
+</footer>
+
+<div class="bar" id="bar" hidden>
+  <p><strong id="bar-name">Pipeclay bowl</strong><br><span id="bar-price">£38</span></p>
+  <button class="button" type="button" id="bar-go">Add to basket</button>
+</div>
+
+<dialog class="basket" id="basket" aria-labelledby="basket-h">
+  <div class="basket__head">
+    <h2 id="basket-h" tabindex="-1">Your basket</h2>
+    <button class="text-button" type="button" id="basket-close">Close</button>
+  </div>
+  <div role="status" id="basket-note"></div>
+  <div id="basket-body"></div>
+  <div class="sent" id="sent" hidden>
+    <p><strong>Your email app should be open with this order in it.</strong> Add your name and address and send it. If nothing opened, copy the order and email it to <span class="tbc">hello@mudlarkanddaughter.example</span>.</p>
+    <pre id="sent-text"></pre>
+    <button class="button button--quiet" type="button" id="copy">Copy the order</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

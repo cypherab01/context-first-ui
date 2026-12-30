@@ -1,0 +1,5 @@
+{
+  "eval_name": "licence-renewal-service",
+  "prompt": "make the online driving licence renewal for our transport department. i need the start page, one question page (has your address changed), and the check your answers page. people of all ages use it, some with bad eyesight, some on old phones. static html is fine.",
+  "assertions": []
+}

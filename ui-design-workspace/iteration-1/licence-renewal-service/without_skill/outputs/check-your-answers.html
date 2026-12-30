@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your answers - Renew your driving licence - Transport Department</title>
+  <meta name="theme-color" content="#0b5238">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="header">
+    <div class="wrap"><strong>Transport Department</strong> <span>Renew your driving licence</span></div>
+  </header>
+
+  <div class="draft">
+    <div class="wrap">
+      <p><strong>Draft, not live yet.</strong> The person is made up. [Brackets] need filling in.</p>
+      <noscript><p>JavaScript is off, so this draft shows a sample answer instead of yours.</p></noscript>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <div class="wrap">
+      <a class="back" href="address.html">Back</a>
+
+      <h1>Check your answers</h1>
+      <p>Make sure everything is right before you pay.</p>
+
+      <h2>Your address</h2>
+      <dl class="answers">
+        <div class="row">
+          <dt>Has your address changed?</dt>
+          <dd id="answer-changed">No</dd>
+          <dd class="change"><a href="address.html?change=1">Change<span class="hidden-text"> whether your address has changed</span></a></dd>
+        </div>
+        <div class="row">
+          <dt>We will post your new licence to</dt>
+          <dd id="answer-address">27 Station Road<br>Northfield<br>NF4 2AB</dd>
+          <dd class="change"><a id="change-address" href="address.html?change=1#street" hidden>Change<span class="hidden-text"> your new address</span></a></dd>
+        </div>
+      </dl>
+
+      <h2>Your details</h2>
+      <p>These are from your current licence. If anything is wrong, call <span class="tbc">[phone number]</span> before you pay.</p>
+      <dl class="answers">
+        <div class="row">
+          <dt>Name</dt>
+          <dd>Maria Thomas</dd>
+        </div>
+        <div class="row">
+          <dt>Date of birth</dt>
+          <dd>14 March 1958</dd>
+        </div>
+        <div class="row">
+          <dt>Licence number</dt>
+          <dd>TH 4072 1958</dd>
+        </div>
+      </dl>
+
+      <h2>What you will pay</h2>
+      <dl class="answers">
+        <div class="row">
+          <dt>Licence renewal fee</dt>
+          <dd><span class="tbc">[fee]</span></dd>
+        </div>
+      </dl>
+
+      <form action="check-your-answers.html#end-of-draft" method="get">
+        <h2>Confirm and pay</h2>
+        <p>By continuing, you confirm that these details are correct as far as you know.</p>
+        <button class="button" type="submit">Confirm and go to payment</button>
+      </form>
+
+      <!-- Remove this block when the payment page is ready. -->
+      <div class="notice" id="end-of-draft" tabindex="-1">
+        <h2>This is the end of the draft</h2>
+        <p>The payment page will come next. Nothing has been sent and you have not paid anything.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <h2>If you need help</h2>
+      <p>Call <span class="tbc">[phone number]</span>, <span class="tbc">[opening hours]</span>.</p>
+    </div>
+  </footer>
+
+  <script src="service.js"></script>
+</body>
+</html>

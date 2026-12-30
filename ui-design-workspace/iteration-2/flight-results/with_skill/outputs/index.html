@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kathmandu to Doha, Sunday 14 March | Udaan flights</title>
+<meta name="description" content="Flights from Kathmandu to Doha with the full price in rupees, bags included.">
+<meta name="theme-color" content="#3d261b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#flights" data-t="skip">Skip to flights</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="index.html" data-t="brand">Udaan</a>
+    <a class="call" id="call" hidden></a>
+    <button class="switch" id="switch" type="button" lang="ne">नेपाली</button>
+  </div>
+  <div class="wrap trip">
+    <h1 id="route">Kathmandu to Doha</h1>
+    <p id="tripline"><span>Sunday 14 March (30 Falgun),</span> <span>one way, 1 person</span></p>
+    <button class="on-brown" id="edit-open" type="button" aria-expanded="false" aria-controls="edit" data-t="edit">Change</button>
+  </div>
+  <form class="edit" id="edit" hidden novalidate>
+    <div class="wrap edit-grid">
+      <div class="field">
+        <label for="to" data-t="to">Going to</label>
+        <select id="to">
+          <option value="DOH">Doha</option>
+          <option value="DXB">Dubai</option>
+          <option value="KUL">Kuala Lumpur</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date" data-t="day">Day of travel</label>
+        <input id="date" type="date" aria-describedby="date-error">
+        <p class="error" id="date-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="people" data-t="peopleLabel">People flying, 12 years and older</label>
+        <div class="stepper">
+          <button type="button" id="fewer" aria-label="One person fewer">&minus;</button>
+          <input id="people" type="text" inputmode="numeric" autocomplete="off" aria-describedby="people-error">
+          <button type="button" id="more" aria-label="One person more">+</button>
+        </div>
+        <p class="error" id="people-error" hidden></p>
+      </div>
+      <div class="edit-actions">
+        <button class="primary" type="submit" data-t="show">Show flights</button>
+        <button class="plain" type="button" id="edit-close" data-t="cancelEdit">Cancel</button>
+      </div>
+    </div>
+  </form>
+</header>
+
+<nav class="strip" id="strip" aria-label="Lowest price on nearby days">
+  <ol class="wrap" id="days"></ol>
+</nav>
+
+<nav class="fork" id="fork" aria-label="One plane or two">
+  <a href="#one" id="fork-one"><span class="bar" aria-hidden="true"><i></i></span><b data-t="one">One plane</b><span id="fork-one-p">&nbsp;</span></a>
+  <a href="#two" id="fork-two"><span class="bar" aria-hidden="true"><i></i><u></u><i></i></span><b data-t="two">Change planes</b><span id="fork-two-p">&nbsp;</span></a>
+</nav>
+
+<main id="flights" tabindex="-1">
+  <div class="tools" id="tools">
+    <div class="wrap tools-row">
+      <label class="tool"><span data-t="sort">Order</span><select id="sort"></select></label>
+      <label class="tool"><span data-t="bags">Bag</span><select id="bag"></select></label>
+      <button class="tool" id="filter-open" type="button" aria-haspopup="dialog"><span data-t="filter">Show</span><strong id="filter-state">All flights</strong></button>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="vh" id="status" role="status"></p>
+    <div id="notices"></div>
+    <ul class="chips" id="chips"></ul>
+  </div>
+
+  <div class="lanes" id="lanes">
+    <section class="lane" id="one" aria-labelledby="one-h">
+      <header class="lane-head">
+        <span class="bar" aria-hidden="true"><i></i></span>
+        <h2 id="one-h" data-t="oneHead">One plane to Doha</h2>
+        <p data-t="oneText">Get on in Kathmandu, get off in Doha.</p>
+      </header>
+      <div class="list" id="one-list"></div>
+    </section>
+    <section class="lane two" id="two" aria-labelledby="two-h">
+      <header class="lane-head">
+        <span class="bar" aria-hidden="true"><i></i><u></u><i></i></span>
+        <h2 id="two-h" data-t="twoHead">Change planes once</h2>
+        <p data-t="twoText">Get off in another country, wait inside the airport, take a second plane. One ticket for both.</p>
+      </header>
+      <div class="list" id="two-list"></div>
+    </section>
+  </div>
+
+  <section class="work wrap" id="work" aria-labelledby="work-h" tabindex="-1">
+    <h2 id="work-h" data-t="workHead">Going to Qatar for work?</h2>
+    <div id="work-list"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p id="foot-id" hidden></p>
+    <p data-t="foot">Example page. Flights, times, prices and fees are made up to show the design. Udaan’s phone number and licence number still have to be added.</p>
+  </div>
+</footer>
+
+<dialog id="filters" aria-labelledby="filters-h">
+  <form method="dialog">
+    <h2 id="filters-h" data-t="filterTitle">Show only flights that</h2>
+    <div id="filter-list"></div>
+    <div class="dialog-actions">
+      <button class="primary" id="filter-show" value="show">Show flights</button>
+      <button class="plain" id="filter-clear" type="button" data-t="clear">Show all flights</button>
+    </div>
+  </form>
+</dialog>
+
+<noscript><p class="wrap">This page needs JavaScript to show flights. Turn it on in your browser settings and load the page again.</p></noscript>
+
+<script src="data.js"></script>
+<script src="strings.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

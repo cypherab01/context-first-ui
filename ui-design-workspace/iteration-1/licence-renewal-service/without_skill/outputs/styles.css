@@ -1,0 +1,213 @@
+/* Renew your driving licence
+   Written for old phones: no grid, no custom properties, no web fonts.
+   Text is sized in rem so the reader's own text-size setting is respected.
+   Side gaps are in px so they do not squeeze the words when text is enlarged. */
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #15191c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Arial, sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+main { display: block; padding: 1.5rem 0 3rem; }
+
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 16px; }
+
+/* ---------- Text ---------- */
+
+h1, h2 { line-height: 1.2; margin: 0; }
+h1 { font-size: 1.75rem; margin-bottom: 1rem; }
+h2 { font-size: 1.375rem; margin: 2.5rem 0 .75rem; }
+p { margin: 0 0 1rem; }
+ul, ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+li { margin-bottom: .5rem; padding-left: .25rem; }
+
+a { color: #0a4a9e; text-decoration: underline; text-underline-offset: .15em; }
+a:hover { color: #062f66; text-decoration-thickness: 3px; }
+
+a:focus, button:focus, .button:focus {
+  outline: 4px solid #15191c;
+  outline-offset: 0;
+  background: #ffdd33;
+  color: #15191c;
+}
+
+.tbc { white-space: nowrap; border-bottom: 2px dashed #5a6368; }
+
+.hidden-text {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip { position: absolute; left: -999em; padding: .75rem 1rem; }
+.skip:focus { position: static; display: block; left: 0; }
+
+/* ---------- Header, draft notice, footer ---------- */
+
+.header { background: #0b5238; color: #fff; padding: .875rem 0; }
+.header strong { display: block; font-size: 1.25rem; line-height: 1.3; }
+.header span { display: block; }
+
+.draft { border-bottom: 1px solid #8a9499; padding: .625rem 0; font-size: 1rem; }
+.draft p { margin: 0; }
+
+.footer { border-top: 1px solid #8a9499; background: #f1f4f3; padding: 1.5rem 0 2.5rem; }
+.footer h2 { margin-top: 0; }
+.footer p { margin-bottom: 0; }
+
+.back { display: inline-block; padding: .625rem 0; margin: -.625rem 0 .75rem; }
+
+/* ---------- Buttons ---------- */
+
+.button {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  margin: 2rem 0 0;
+  padding: .8rem 1.75rem;
+  border: 2px solid transparent;   /* shows up in high-contrast mode */
+  border-radius: 4px;
+  background: #0b5238;
+  color: #fff;
+  font: inherit;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.button:hover { background: #06301f; color: #fff; }
+.button:focus:hover { background: #ffdd33; color: #15191c; }
+
+/* ---------- Question page ---------- */
+
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { display: block; width: 100%; padding: 0; }
+
+.record { margin: 0 0 1.75rem; padding: 0 0 0 16px; border-left: 5px solid #0b5238; }
+.record p { margin: 0; }
+.record .address { font-weight: 700; font-size: 1.25rem; }
+
+.option { position: relative; margin-bottom: .75rem; }
+
+.option > input {
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  top: calc(2rem - 12px);   /* lines up with the first line of the label */
+  left: 14px;
+  width: 28px; height: 28px;
+  margin: 0;
+  accent-color: #0b5238;
+  cursor: pointer;
+}
+.option > label {
+  display: block;
+  min-height: 4rem;
+  padding: 1.125rem 12px 1.125rem 56px;
+  border: 2px solid #5a6368;
+  border-radius: 4px;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.option > label:hover { background: #f1f4f3; }
+.option > input:checked + label { border-color: #0b5238; background: #e6f1ec; box-shadow: inset 0 0 0 2px #0b5238; font-weight: 700; }
+.option > input:focus { outline: none; }
+.option > input:focus + label { outline: 4px solid #15191c; outline-offset: 0; box-shadow: inset 0 0 0 5px #ffdd33; }
+
+/* New-address boxes show only when "Yes" is chosen. No script needed, and a
+   browser that does not understand this rule simply shows them all the time. */
+.option > input:not(:checked) ~ .new-address { display: none; }
+
+.new-address { margin: 1.5rem 0 0; padding-left: 16px; border-left: 5px solid #0b5238; }
+.new-address h2 { margin: 0 0 1rem; }
+
+.field { margin-bottom: 1.5rem; }
+.field:last-child { margin-bottom: 0; }
+.field label { display: block; margin-bottom: .375rem; font-weight: 700; }
+.field label span { font-weight: 400; }
+.field input {
+  display: block;
+  width: 100%;
+  height: 3.25rem;
+  padding: .5rem .75rem;
+  border: 2px solid #15191c;
+  border-radius: 0;
+  background: #fff;
+  color: #15191c;
+  font: inherit;
+  font-size: 1.25rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.field input:focus { outline: 4px solid #ffdd33; outline-offset: 0; box-shadow: inset 0 0 0 2px #15191c; }
+.field input.short { max-width: 12rem; }
+
+/* ---------- Errors ---------- */
+
+.error-summary { margin-bottom: 2rem; padding: 16px; border: 4px solid #a8071a; }
+.error-summary:focus { outline: 4px solid #ffdd33; outline-offset: 0; }
+.error-summary h2 { margin: 0 0 .5rem; }
+.error-summary ul { margin: 0; padding: 0; list-style: none; }
+.error-summary li { margin: 0; padding: 0; }
+.error-summary a { display: inline-block; padding: .375rem 0; color: #a8071a; font-weight: 700; }
+.error-summary a:focus { color: #15191c; }
+
+.error { margin: 0 0 .5rem; color: #a8071a; font-weight: 700; }
+.has-error > label { border-color: #a8071a; }
+.field.has-error input { border-color: #a8071a; border-width: 4px; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Check your answers ---------- */
+
+.answers { margin: 0 0 1rem; border-top: 2px solid #15191c; }
+.answers .row { padding: .875rem 0; border-bottom: 1px solid #8a9499; }
+.answers dt { font-weight: 700; }
+.answers dd { margin: 0; }
+.answers .change a { display: inline-block; padding: .625rem 1rem .625rem 0; margin-bottom: -.5rem; }
+
+.notice { margin-top: 2rem; padding: 1rem; border: 4px solid #0b5238; display: none; }
+.notice:target { display: block; }
+.notice h2 { margin-top: 0; }
+.notice p { margin-bottom: 0; }
+
+/* ---------- Wider screens ---------- */
+
+@media (min-width: 40em) {
+  body { font-size: 1.25rem; }
+  .wrap { padding: 0 32px; }
+  main { padding: 2rem 0 4rem; }
+  h1 { font-size: 2.75rem; margin-bottom: 1.25rem; }
+  h2 { font-size: 1.625rem; }
+  .header strong { font-size: 1.5rem; }
+  .button { display: inline-block; width: auto; min-width: 14rem; }
+
+  .answers .row { display: table; width: 100%; table-layout: fixed; }
+  .answers dt, .answers dd { display: table-cell; vertical-align: top; padding-right: 1.5rem; }
+  .answers dt { width: 42%; }
+  .answers .change { width: 6.5rem; padding-right: 0; text-align: right; }
+  .answers .change a { padding: .625rem 0 .625rem 1rem; margin: -.625rem 0; }
+}
+
+@media print {
+  .header { color: #000; background: none; border-bottom: 2px solid #000; }
+  .skip, .back, .button, .change { display: none !important; }
+}

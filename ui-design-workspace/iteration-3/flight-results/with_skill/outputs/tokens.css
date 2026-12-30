@@ -1,0 +1,55 @@
+/* Every color, size, space, radius and shadow comes from here. Reasons are in DESIGN.md. */
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url(fonts/mukta-400-latin.woff2) format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2026, U+2212; }
+@font-face { font-family: "Mukta"; font-weight: 400; font-display: swap; src: url(fonts/mukta-400-deva.woff2) format("woff2"); unicode-range: U+900-97F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Mukta"; font-weight: 700; font-display: swap; src: url(fonts/mukta-700-latin.woff2) format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2026, U+2212; }
+@font-face { font-family: "Mukta"; font-weight: 700; font-display: swap; src: url(fonts/mukta-700-deva.woff2) format("woff2"); unicode-range: U+900-97F, U+200C-200D, U+25CC; }
+@font-face { font-family: "Udaan Patro"; font-weight: 700; font-display: swap; src: url(fonts/patro-700-latin.woff2) format("woff2"); unicode-range: U+20-7E, U+A0-FF, U+2013-2026; }
+@font-face { font-family: "Udaan Patro"; font-weight: 700; font-display: swap; src: url(fonts/patro-700-deva.woff2) format("woff2"); unicode-range: U+900-97F, U+200C-200D, U+25CC; }
+
+:root {
+  --font-text: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-patro: "Udaan Patro", "Noto Serif Devanagari", Georgia, serif;
+
+  /* type */
+  --s-12: 0.75rem; --s-14: 0.875rem; --s-16: 1rem; --s-20: 1.25rem; --s-24: 1.5rem;
+  --s-title: clamp(1.75rem, 1.35rem + 1.9vw, 2.75rem);
+  --s-leaf: 1.75rem;
+  --s-day: 4rem;
+
+  /* marigold ground, calendar red, ballpoint blue */
+  --ground: #f7ae2d;
+  --ground-leaf: #ffc65c;
+  --ground-line: #cf850b;
+  --tint: #fff3d9;
+  --tint-line: #ecd39b;
+  --paper: #ffffff;
+  --rule: #d9dae6;
+  --bone: #ececf3;
+  --edge: #85879d;
+  --ink: #1d1f36;
+  --ink-2: #4b4d68;
+  --ink-ground: #43280a;
+  --action: #2b3f9f;
+  --action-deep: #1f2f7d;
+  --action-tint: #eaedfb;
+  --red: #a51c16;
+  --red-tint: #fdecea;
+  --on-strong: #ffffff;
+  --dim: rgb(29 31 54 / .55);
+
+  /* space */
+  --p-2: 2px; --p-4: 4px; --p-8: 8px; --p-12: 12px; --p-16: 16px; --p-24: 24px; --p-32: 32px; --p-48: 48px; --p-64: 64px; --p-96: 96px;
+  --edge-x: min(1rem, 5vw);
+  --tap: 48px;
+
+  /* shape */
+  --r: 6px;
+  --r-leaf: 3px;
+  --lift-1: 0 1px 2px rgb(67 40 10 / .28);
+  --lift-2: 0 6px 14px rgb(67 40 10 / .28), 0 2px 4px rgb(67 40 10 / .2);
+  --lift-bar: 0 -2px 8px rgb(29 31 54 / .14);
+  --lift-sheet: 0 16px 40px rgb(29 31 54 / .3);
+
+  --page: 70rem;
+  --quick: 160ms;
+}

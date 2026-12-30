@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kathmandu to Doha, Sunday 14 March 2027: flights | Udaan</title>
+<meta name="description" content="Flights from Kathmandu to Doha on Sunday 14 March 2027, with the full price, bags and waiting times.">
+<meta name="theme-color" content="#f7ae2d">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#flights" data-t="skip">Skip to the flights</a>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand-row">
+      <p class="brand"><span lang="ne">उडान</span> Udaan</p>
+      <a class="lang" id="lang" href="?lang=ne" lang="ne" hreflang="ne">नेपाली</a>
+    </div>
+    <h1 id="route">Kathmandu to Doha</h1>
+    <div class="search-line">
+      <p id="summary">Sunday 14 March 2027, 1 adult, one way, 30 kg bag</p>
+      <button type="button" class="on-ground" id="edit" data-t="edit">Change</button>
+    </div>
+  </div>
+  <nav class="patro" id="patro" aria-label="Choose another day"><ul id="days"></ul></nav>
+</header>
+
+<p class="notice" id="offline" role="status" hidden></p>
+<p class="visually-hidden" id="say" role="status"></p>
+
+<div class="wrap page">
+  <aside class="side" id="side"></aside>
+  <main id="flights" tabindex="-1">
+    <div id="chips" class="chips" hidden></div>
+    <div id="results" aria-live="off">
+      <!-- Shown until the search answers. Same heights as real rows, so nothing jumps. -->
+      <p class="loading" data-t="loading">Looking for flights…</p>
+      <div class="bones" aria-hidden="true"><i></i><i></i><i></i></div>
+      <noscript><p class="empty">This page needs JavaScript to list the flights. You can also call us: 01-000 0000.</p></noscript>
+    </div>
+  </main>
+</div>
+
+<footer class="foot"><div class="wrap" id="foot"></div></footer>
+
+<div class="bar" id="bar">
+  <button type="button" class="quiet" id="open-filter"><span data-t="filterBtn">Filter and sort</span><span class="count" id="filter-count" hidden></span></button>
+  <a class="quiet" id="call" href="tel:+97710000000" data-t="call">Call us</a>
+</div>
+
+<dialog class="sheet" id="filter-sheet" aria-labelledby="filter-title"></dialog>
+<dialog class="sheet" id="edit-sheet" aria-labelledby="edit-title"></dialog>
+<dialog class="sheet" id="check-sheet" aria-labelledby="check-title"></dialog>
+
+<script src="data.js" defer></script>
+<script src="strings.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
