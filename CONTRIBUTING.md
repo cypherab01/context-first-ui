@@ -27,7 +27,7 @@ New test builds go in `ui-design-workspace/iteration-N/<brief>/`. Commit them on
 
 ## What not to add
 
-- **Books or passages from them.** No PDFs, no scans, no copied sentences, no chapter-by-chapter summaries. Learn from a book, then write the rule in your own words, with your own example. Git ignores common book formats, but check anyway.
+- **Books or passages from them.** No PDFs, no scans, no copied sentences, no chapter-by-chapter summaries. Learn from a book, then write the rule in your own words, with your own example. Keep your copies in the four book folders and your notes in `notes/books/`; git ignores both.
 - **Private material.** No client names, internal screenshots, real customer data or keys.
 - **Facts without a source.** Link laws, numbers and research, with the date you checked.
 - **Fonts, photos or icons without a license that allows sharing.** Put the license text next to the file and add it to [THIRD-PARTY.md](THIRD-PARTY.md).

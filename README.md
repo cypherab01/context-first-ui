@@ -43,6 +43,11 @@ Start a new session afterwards. To turn the skill on again, run the link command
 | `ui-design/` | the skill, the only part Claude reads |
 | `notes/` | research behind the domain files and the web and accessibility rules, with sources |
 | `ui-design-workspace/` | pages built to test the skill, with and without it |
+| `start here/`, `core ux thinking/`, `visual design and systems/`, `research and process/` | empty folders for your own books |
+
+## Use your own books
+
+The skill works without any books. To experiment, put copies you own into the four book folders and ask Claude to draw rules from them. Git ignores everything in those folders and in `notes/books/`, so neither the books nor close notes on them get uploaded. The books this skill draws on are listed in [ui-design/README.md](ui-design/README.md).
 
 ## Tested how
 

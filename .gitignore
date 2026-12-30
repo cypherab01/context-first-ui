@@ -4,13 +4,19 @@
 *.[mM][oO][bB][iI]
 *.[aA][zZ][wW]*
 *.[dD][jJ][vV][uU]
-/books/
+
+# Folders for your own copies. Everything in them is ignored, only the empty folders are shared.
+/start here/*
+/core ux thinking/*
+/visual design and systems/*
+/research and process/*
+!/start here/.gitkeep
+!/core ux thinking/.gitkeep
+!/visual design and systems/.gitkeep
+!/research and process/.gitkeep
 
 # Chapter-by-chapter notes on those books. Own words, but close to a replacement for the books, so they stay private.
 /notes/books/
-
-# Old copies of the skill kept beside the test builds. Git history covers versions from here on.
-/ui-design-workspace/skill-snapshot-*/
 
 design-shots/
 .DS_Store
