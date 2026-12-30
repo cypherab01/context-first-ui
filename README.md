@@ -12,6 +12,14 @@ git clone https://github.com/cypherab01/ui-ux-skills-with-books-reference.git ~/
 
 For one project only, clone into `.claude/skills/ui-design` inside that project.
 
+To keep the folder somewhere else, for example because you edit the skill, clone it there and link it. Run this inside the cloned folder:
+
+```bash
+mkdir -p ~/.claude/skills && ln -sn "$PWD" ~/.claude/skills/ui-design
+```
+
+The link breaks if you move or rename the folder. Unlink, then link again from the new place.
+
 Start a new Claude Code session afterwards. The skill loads by itself when the work involves an interface, or on request with `/ui-design`.
 
 ## Update
@@ -19,6 +27,36 @@ Start a new Claude Code session afterwards. The skill loads by itself when the w
 ```bash
 git -C ~/.claude/skills/ui-design pull
 ```
+
+## Unlink or remove
+
+First see which kind of install you have:
+
+```bash
+ls -ld ~/.claude/skills/ui-design
+```
+
+**The line ends with `-> /some/folder`: it is a link.** This removes only the link. The folder and your changes stay.
+
+```bash
+unlink ~/.claude/skills/ui-design
+```
+
+To turn the skill on again, run the link command from Install.
+
+**There is no `->`: it is the cloned folder itself.** Removing it deletes any changes you have not pushed. Check for them first:
+
+```bash
+git -C ~/.claude/skills/ui-design status -sb
+```
+
+If it shows only a line like `## main...origin/main`, without `ahead` and with no files below it, nothing is lost:
+
+```bash
+rm -rf ~/.claude/skills/ui-design
+```
+
+Start a new Claude Code session afterwards. Any `DESIGN.md` the skill wrote in your projects stays there.
 
 ## Use
 
